@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="{{ html_lang }}" data-lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0A3D3A">
+<title>{% block title %}{{ ui.app_title }}{% endblock %}</title>
+<link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/icon.svg') }}">
+{% if config.get('GOOGLE_FONTS') %}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Tamil&family=Noto+Sans+Telugu&family=Noto+Sans+Devanagari&family=Noto+Sans+Kannada&family=Noto+Sans+Malayalam&display=swap">{% endif %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+<script src="{{ url_for('static', filename='js/boot.js') }}"></script>
+</head>
+<body class="page-{{ page }}">
+{% include '_icons.html' %}
+<a class="skip" href="#main" data-i18n="skip_to_content">{{ ui.skip_to_content }}</a>
+{% block body %}{% endblock %}
+</body>
+</html>

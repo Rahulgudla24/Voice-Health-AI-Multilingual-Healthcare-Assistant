@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A3D3A">
+<title>Nivaran AI – Speak your symptoms</title>
+<meta name="description" content="Talk or type in your own language. Nivaran AI asks short follow-up questions, reads your medical reports and gives a Low, Medium or High preliminary risk.">
+<link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/icon.svg') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}">
+<script src="{{ url_for('static', filename='js/landing.js') }}" defer></script>
+</head>
+<body>
+{% set app_url = url_for('web.index') %}
+<header class="nav">
+  <div class="wrap nav__row">
+    <a class="brand" href="{{ url_for('web.landing') }}"><span class="logo">N<i>A</i></span><span class="brand__name">Nivaran <i>AI</i></span></a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#demo">Try the demo</a>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#run">Run it</a>
+    </nav>
+    <a class="btn btn--primary" href="{{ app_url }}">Start talking</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__text">
+      <p class="pill"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Preliminary health triage · 6 Indian languages</p>
+      <h1>Speak your symptoms. <span class="grad">Nivaran</span> listens.</h1>
+      <p class="lead">Talk or type in your own language. Nivaran AI asks short follow-up questions, reads your medical reports, and tells you a Low, Medium or High risk with clear next steps — spoken back to you.</p>
+      <div class="cta">
+        <a class="btn btn--primary btn--lg" href="{{ app_url }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Try the demo<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn--sos btn--lg" href="tel:112"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Emergency 112</a>
+      </div>
+      <a class="greet" href="{{ app_url }}" aria-label="Open the voice assistant">
+        <svg class="ic ic--amber" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>
+        <strong id="greet-lang">हिन्दी</strong><span id="greet-text">नमस्ते, आपको क्या तकलीफ़ है?</span>
+      </a>
+    </div>
+    <div class="hero__media">
+      <img src="{{ url_for('static', filename='img/landing/hero.jpg') }}" width="665" height="665" alt="A health worker speaking her symptoms into a phone outside a primary health centre">
+      <div class="risk-badge"><small>Preliminary risk</small><b>Low</b></div>
+      <a class="mic-card" href="{{ app_url }}" aria-label="Start talking">
+        <span class="mic-card__btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+        <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="demo" id="demo">
+  <div class="wrap">
+    <h2>See a consultation unfold</h2>
+    <p class="sub">Pick a situation to watch how Nivaran AI asks, listens and guides. (Sample conversations.)</p>
+    <div class="tabs" role="tablist" aria-label="Sample situations">
+      <button class="tab" role="tab" data-s="cold" aria-selected="false">Mild cold</button>
+      <button class="tab" role="tab" data-s="fever" aria-selected="true">Fever 3 days</button>
+      <button class="tab" role="tab" data-s="chest" aria-selected="false">Chest pain</button>
+    </div>
+    <div class="chat">
+      <div class="chat__head"><span class="logo logo--sm">N<i>A</i></span><b>Nivaran AI</b><span class="live"><i></i>listening</span></div>
+      <div class="chat__log" id="chat-log" aria-live="polite"></div>
+      <div class="result" id="chat-result"></div>
+    </div>
+    <p class="demo__go"><a class="btn btn--primary" href="{{ app_url }}">Try it with your own symptoms</a></p>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="wrap">
+    <h2>Built for every home,<br>every language</h2>
+    <div class="cards">
+      <article class="card"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><h3>Voice first</h3><p>Tap the mic or go hands-free. Speech is transcribed on the server, even on slow phones.</p></article>
+      <article class="card"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h9M8.5 3v2M6 5c0 4 3 7 6 8M12 5c0 3-3 7-7 9M13 21l4-10 4 10M14.5 18h5"/></svg></span><h3>Detects your language</h3><p>Choose English, Tamil, Telugu, Hindi, Kannada or Malayalam.</p></article>
+      <article class="card"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7M9 9h3"/></svg></span><h3>Reads your reports</h3><p>Upload PDF or Word reports to review extracted findings.</p></article>
+      <article class="card"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></span><h3>Speaks back</h3><p>Results and next steps read aloud in the same language.</p></article>
+      <article class="card"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg></span><h3>Safety first</h3><p>Red-flag symptoms trigger an emergency banner with a one-tap call to 112.</p></article>
+      <article class="card"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><h3>Private by design</h3><p>Accounts, consent screen and encrypted stored consultations.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap how__grid">
+    <img src="{{ url_for('static', filename='img/landing/steps.jpg') }}" width="532" height="399" alt="An elderly man reading a medical report on his phone at home" loading="lazy">
+    <div>
+      <h2>Four simple steps</h2>
+      <ol class="steps">
+        <li><span class="num">1</span><div><h3>Sign in &amp; consent</h3><p>Create an account and accept the consent screen once.</p></div></li>
+        <li><span class="num">2</span><div><h3>Speak or type</h3><p>Describe what you feel. Nivaran asks one short question at a time.</p></div></li>
+        <li><span class="num">3</span><div><h3>Add a report</h3><p>Optionally upload or photograph a medical document.</p></div></li>
+        <li><span class="num">4</span><div><h3>Get guidance</h3><p>See Low / Medium / High risk with next steps, print or listen.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="run" id="run">
+  <div class="wrap">
+    <div class="run__box">
+      <h2>Run Nivaran AI</h2>
+      <p>Works offline with no API key — typing, rule engine and vetted guidance all included.</p>
+      <pre><code>pip install -r requirements.txt
+APP_DEBUG=1 python app.py   # http://127.0.0.1:5000</code></pre>
+      <p class="note"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12V6a1.5 1.5 0 0 1 3 0v5m0-1V4.5a1.5 1.5 0 0 1 3 0V11m0-4.5a1.5 1.5 0 0 1 3 0V14c0 4-2.500 7-6.500 7-3 0-4.500-2-6-4.500l-1.500-3a1.500 1.500 0 0 1 2.500-1.500L8 14"/></svg>Prototype for preliminary guidance only. It does not diagnose or replace a clinician.</p>
+      <p class="run__go"><a class="btn btn--light" href="{{ app_url }}">Open the voice assistant</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__row">
+    <a class="brand" href="{{ url_for('web.landing') }}"><span class="logo">N<i>A</i></span><span class="brand__name">Nivaran <i>AI</i></span></a>
+    <p>In an emergency call <a class="red" href="tel:112">112</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

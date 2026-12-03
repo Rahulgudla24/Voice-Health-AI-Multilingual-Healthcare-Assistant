@@ -1,0 +1,520 @@
+{
+  "_doc": "Curated guidance. Statements live (translated) in data/languages/<code>.json under kb.<key>; this file only decides WHICH statements apply to WHICH symptoms and which real pages back them. 'supports' lists the statements a source was actually read to support (each page was fetched on 'retrieved' and checked); a topic with no sources is built-in common-sense guidance and is shown without a citation. Never add a source whose page has not been read.",
+  "sources": {
+    "hse_fever": {
+      "id": "hse_fever",
+      "title": "Fever – adults",
+      "publisher": "Health Service Executive (HSE), Ireland",
+      "url": "https://www2.hse.ie/conditions/fever-adults/",
+      "retrieved": "2026-10-29",
+      "supports": [
+        "rest",
+        "fluids",
+        "light_clothing",
+        "see_fever"
+      ],
+      "note": "Page also says to contact a GP promptly for fever with severe headache, stiff neck or light sensitivity."
+    },
+    "nidirect_gastro": {
+      "id": "nidirect_gastro",
+      "title": "Diarrhoea and vomiting (gastroenteritis)",
+      "publisher": "NI Direct (Northern Ireland government)",
+      "url": "https://nidirect.gov.uk/articles/diarrhoea-and-vomiting-gastroenteritis",
+      "retrieved": "2026-10-29",
+      "supports": [
+        "fluids",
+        "ors",
+        "see_diarrhea",
+        "warn_blood"
+      ]
+    },
+    "who_ors": {
+      "id": "who_ors",
+      "title": "Oral rehydration salts: production of the new ORS (WHO/UNICEF, 2006)",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/publications/i/item/WHO-FCH-CAH-06.1",
+      "retrieved": "2026-10-29",
+      "supports": [
+        "ors",
+        "fluids"
+      ]
+    },
+    "who_diarrhoea": {
+      "id": "who_diarrhoea",
+      "title": "Clinical management of acute diarrhoea: WHO/Unicef joint statement (2004)",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/publications/i/item/WHO_FCH_CAH_04.7",
+      "retrieved": "2026-10-29",
+      "supports": [
+        "ors",
+        "fluids"
+      ]
+    },
+    "wales_cough": {
+      "id": "wales_cough",
+      "title": "Cough",
+      "publisher": "NHS 111 Wales",
+      "url": "https://111.wales.nhs.uk/cough",
+      "retrieved": "2026-10-29",
+      "supports": [
+        "rest",
+        "fluids",
+        "warm_drinks",
+        "see_cough"
+      ]
+    },
+    "wales_throat": {
+      "id": "wales_throat",
+      "title": "Sore throat",
+      "publisher": "NHS 111 Wales",
+      "url": "https://111.wales.nhs.uk/Sorethroat/",
+      "retrieved": "2026-10-29",
+      "supports": [
+        "gargle",
+        "fluids",
+        "see_throat"
+      ]
+    },
+    "nhsinform_headache": {
+      "id": "nhsinform_headache",
+      "title": "Headaches",
+      "publisher": "NHS inform (Scotland)",
+      "url": "https://nhsinform.scot/illnesses-and-conditions/brain-nerves-and-spinal-cord/headaches",
+      "retrieved": "2026-10-29",
+      "supports": [
+        "rest",
+        "fluids",
+        "warn_headache"
+      ]
+    },
+    "cdc_dengue": {
+      "id": "cdc_dengue",
+      "title": "Severe Dengue: Know the Warning Signs",
+      "publisher": "US Centers for Disease Control and Prevention (CDC)",
+      "url": "https://cdc.gov/dengue/stories/severe-dengue.html",
+      "retrieved": "2026-10-29",
+      "supports": [
+        "warn_dengue"
+      ]
+    }
+  },
+  "topics": {
+    "fever": {
+      "when": {
+        "any_symptom": [
+          "fever",
+          "high fever",
+          "chills"
+        ]
+      },
+      "home_care": [
+        "rest",
+        "fluids",
+        "fever_monitor",
+        "light_clothing",
+        "no_self_medicate"
+      ],
+      "warning": [
+        "warn_fever",
+        "warn_general"
+      ],
+      "see_doctor": [
+        "see_fever"
+      ],
+      "sources": [
+        "hse_fever"
+      ]
+    },
+    "dengue": {
+      "when": {
+        "any_symptom": [
+          "fever",
+          "high fever",
+          "chills"
+        ],
+        "slot_eq": {
+          "fever.mosquito_exposure": true
+        }
+      },
+      "home_care": [],
+      "warning": [
+        "warn_dengue"
+      ],
+      "see_doctor": [],
+      "sources": [
+        "cdc_dengue"
+      ]
+    },
+    "gastro": {
+      "when": {
+        "any_symptom": [
+          "vomiting",
+          "nausea",
+          "diarrhea",
+          "dehydration"
+        ]
+      },
+      "home_care": [
+        "ors",
+        "fluids",
+        "light_food",
+        "hygiene"
+      ],
+      "warning": [
+        "warn_dehydration",
+        "warn_blood"
+      ],
+      "see_doctor": [
+        "see_diarrhea"
+      ],
+      "sources": [
+        "nidirect_gastro",
+        "who_ors",
+        "who_diarrhoea"
+      ]
+    },
+    "cough": {
+      "when": {
+        "any_symptom": [
+          "cough",
+          "cold",
+          "wheezing"
+        ]
+      },
+      "home_care": [
+        "warm_drinks",
+        "fluids",
+        "rest",
+        "avoid_smoke"
+      ],
+      "warning": [
+        "warn_breathing",
+        "warn_blood"
+      ],
+      "see_doctor": [
+        "see_cough"
+      ],
+      "sources": [
+        "wales_cough"
+      ]
+    },
+    "sore_throat": {
+      "when": {
+        "any_symptom": [
+          "sore throat"
+        ]
+      },
+      "home_care": [
+        "gargle",
+        "warm_drinks",
+        "fluids"
+      ],
+      "warning": [
+        "warn_breathing"
+      ],
+      "see_doctor": [
+        "see_throat"
+      ],
+      "sources": [
+        "wales_throat"
+      ]
+    },
+    "headache": {
+      "when": {
+        "any_symptom": [
+          "headache"
+        ]
+      },
+      "home_care": [
+        "rest",
+        "fluids",
+        "dark_room"
+      ],
+      "warning": [
+        "warn_headache"
+      ],
+      "see_doctor": [],
+      "sources": [
+        "nhsinform_headache"
+      ]
+    },
+    "abdomen": {
+      "when": {
+        "any_symptom": [
+          "abdominal pain"
+        ]
+      },
+      "home_care": [
+        "light_food",
+        "fluids"
+      ],
+      "warning": [
+        "warn_abdomen"
+      ],
+      "see_doctor": [],
+      "sources": []
+    },
+    "skin": {
+      "when": {
+        "any_symptom": [
+          "rash"
+        ]
+      },
+      "home_care": [
+        "skin_care"
+      ],
+      "warning": [],
+      "see_doctor": [],
+      "sources": []
+    },
+    "musculoskeletal": {
+      "when": {
+        "any_symptom": [
+          "back pain",
+          "joint pain",
+          "body ache"
+        ]
+      },
+      "home_care": [
+        "keep_moving",
+        "rest"
+      ],
+      "warning": [],
+      "see_doctor": [],
+      "sources": []
+    },
+    "tooth_pain": {
+      "when": {
+        "any_symptom": [
+          "tooth pain"
+        ]
+      },
+      "home_care": [
+        "tooth_care",
+        "no_self_medicate"
+      ],
+      "warning": [
+        "warn_general"
+      ],
+      "see_doctor": [
+        "see_tooth"
+      ],
+      "sources": []
+    },
+    "nose_pain": {
+      "when": {
+        "any_symptom": [
+          "nose pain"
+        ]
+      },
+      "home_care": [
+        "nose_care",
+        "no_self_medicate"
+      ],
+      "warning": [
+        "warn_general"
+      ],
+      "see_doctor": [
+        "see_nose"
+      ],
+      "sources": []
+    },
+    "shoulder_pain": {
+      "when": {
+        "any_symptom": [
+          "shoulder pain"
+        ]
+      },
+      "home_care": [
+        "shoulder_care",
+        "no_self_medicate"
+      ],
+      "warning": [
+        "warn_general"
+      ],
+      "see_doctor": [
+        "see_joint"
+      ],
+      "sources": []
+    },
+    "hand_pain": {
+      "when": {
+        "any_symptom": [
+          "hand pain"
+        ]
+      },
+      "home_care": [
+        "hand_care",
+        "no_self_medicate"
+      ],
+      "warning": [
+        "warn_general"
+      ],
+      "see_doctor": [
+        "see_joint"
+      ],
+      "sources": []
+    },
+    "leg_pain": {
+      "when": {
+        "any_symptom": [
+          "leg pain"
+        ]
+      },
+      "home_care": [
+        "leg_care",
+        "no_self_medicate"
+      ],
+      "warning": [
+        "warn_general"
+      ],
+      "see_doctor": [
+        "see_joint"
+      ],
+      "sources": []
+    },
+    "neck_pain": {
+      "when": {
+        "any_symptom": [
+          "neck pain"
+        ]
+      },
+      "home_care": [
+        "neck_care",
+        "no_self_medicate"
+      ],
+      "warning": [
+        "warn_general"
+      ],
+      "see_doctor": [
+        "see_joint"
+      ],
+      "sources": []
+    },
+    "ear_pain": {
+      "when": {
+        "any_symptom": [
+          "ear pain"
+        ]
+      },
+      "home_care": [
+        "ear_care",
+        "no_self_medicate"
+      ],
+      "warning": [
+        "warn_general"
+      ],
+      "see_doctor": [
+        "see_ear"
+      ],
+      "sources": []
+    },
+    "eye_pain": {
+      "when": {
+        "any_symptom": [
+          "eye pain"
+        ]
+      },
+      "home_care": [
+        "eye_care",
+        "no_self_medicate"
+      ],
+      "warning": [
+        "warn_general"
+      ],
+      "see_doctor": [
+        "see_eye"
+      ],
+      "sources": []
+    },
+    "itching": {
+      "when": {
+        "any_symptom": [
+          "itching"
+        ]
+      },
+      "home_care": [
+        "itching_care",
+        "no_self_medicate"
+      ],
+      "warning": [
+        "warn_general"
+      ],
+      "see_doctor": [
+        "see_skin"
+      ],
+      "sources": []
+    },
+    "blood_pressure": {
+      "when": {
+        "any_symptom": [
+          "high blood pressure",
+          "low blood pressure"
+        ]
+      },
+      "home_care": [
+        "bp_care",
+        "no_self_medicate"
+      ],
+      "warning": [
+        "warn_general"
+      ],
+      "see_doctor": [
+        "see_bp"
+      ],
+      "sources": []
+    },
+    "blood_sugar": {
+      "when": {
+        "any_symptom": [
+          "high blood sugar",
+          "low blood sugar"
+        ]
+      },
+      "home_care": [
+        "glucose_care",
+        "no_self_medicate"
+      ],
+      "warning": [
+        "warn_general"
+      ],
+      "see_doctor": [
+        "see_glucose"
+      ],
+      "sources": []
+    },
+    "general": {
+      "when": {},
+      "home_care": [
+        "rest",
+        "fluids",
+        "hygiene",
+        "no_self_medicate"
+      ],
+      "warning": [
+        "warn_general"
+      ],
+      "see_doctor": [],
+      "sources": [],
+      "fallback": true
+    },
+    "back_pain": {
+      "when": {
+        "any_symptom": [
+          "back pain"
+        ]
+      },
+      "home_care": [
+        "back_care",
+        "no_self_medicate"
+      ],
+      "warning": [
+        "warn_general"
+      ],
+      "see_doctor": [
+        "see_back"
+      ],
+      "sources": []
+    }
+  }
+}

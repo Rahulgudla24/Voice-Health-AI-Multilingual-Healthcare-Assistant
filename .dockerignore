@@ -1,0 +1,6 @@
+.env
+instance/
+tests/
+__pycache__/
+.git
+*.md

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% macro icon(name) %}<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{ name }}"/></svg>{% endmacro %}
+{% block title %}{{ ui.summary_title }} – {{ ui.app_title }}{% endblock %}
+{% block body %}
+<main id="main" class="doc" tabindex="-1">
+  <div class="doc__bar no-print">
+    <a class="btn" href="{{ url_for('web.history') }}">{{ ui.back }}</a>
+    <button type="button" class="btn btn--primary" id="print-btn">{{ icon('print') }}<span>{{ ui.print_summary }}</span></button>
+  </div>
+  <header class="doc__head">
+    <h1>{{ ui.summary_title }}</h1>
+    <p class="muted">{{ ui.app_title }} · {{ ui.date }}: {{ stamp }} · #{{ sid }}</p>
+  </header>
+  <p class="doc__disclaimer"><strong>{{ result.disclaimer }}</strong></p>
+  <section class="doc__level lvl lvl--{{ result.level|lower }}">
+    <h2>{{ icon('alert') }}{{ ui.result_title }}: {{ result.level_label }}</h2>
+    <p>{{ result.headline }}</p>
+  </section>
+  {% if result.emergency %}
+  <section class="doc__sec"><h2>{{ result.emergency.title }}</h2><p>{{ result.emergency.body }}</p>
+    <p><strong>{{ result.emergency.call.label }}</strong>{% if result.emergency.ambulance %} · {{ result.emergency.ambulance.label }}{% endif %}{% if result.emergency.helpline %} · {{ result.emergency.helpline.label }}{% endif %}</p></section>
+  {% endif %}
+  <section class="doc__sec"><p>{{ result.summary }}</p>
+    {% if result.facts %}<dl class="facts">{% for f in result.facts %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endfor %}</dl>{% endif %}</section>
+  {% if said %}<section class="doc__sec"><h2>{{ ui.you_label }}</h2><ul>{% for t in said %}<li>{{ t }}</li>{% endfor %}</ul></section>{% endif %}
+  {% if result.why %}<section class="doc__sec"><h2>{{ ui.why_title }}</h2><ul>{% for w in result.why %}<li>{{ w }}</li>{% endfor %}</ul></section>{% endif %}
+  {% if result.red_flags %}<section class="doc__sec"><h2>{{ ui.red_flags_title }}</h2><ul>{% for r in result.red_flags %}<li>{{ r.label }}</li>{% endfor %}</ul></section>{% endif %}
+  <section class="doc__sec"><h2>{{ ui.next_steps_title }}</h2><ul>{% for n in result.next_steps %}<li>{{ n }}</li>{% endfor %}</ul>
+    {% if result.doctor %}<p>{{ result.doctor }}</p>{% endif %}</section>
+  {% if result.warning_signs %}<section class="doc__sec"><h2>{{ ui.watch_title }}</h2><ul>{% for n in result.warning_signs %}<li>{{ n }}</li>{% endfor %}</ul></section>{% endif %}
+  {% if result.findings %}<section class="doc__sec"><h2>{{ ui.findings_title }}</h2>
+    <table class="tbl"><tbody>{% for f in result.findings %}<tr><th scope="row">{{ f.name }}</th><td>{{ f.value }}</td><td>{{ f.flag_label }}</td></tr>{% endfor %}</tbody></table></section>{% endif %}
+  {% if result.sources %}<section class="doc__sec"><h2>{{ ui.sources_title }}</h2><ul>{% for s in result.sources %}<li>{{ s.title }}{% if s.publisher %} – {{ s.publisher }}{% endif %}{% if s.url %} ({{ s.url }}){% endif %}</li>{% endfor %}</ul></section>{% endif %}
+  <p class="doc__disclaimer">{{ result.no_diagnosis }} {{ result.disclaimer }}</p>
+</main>
+<script src="{{ url_for('static', filename='js/print.js') }}"></script>
+{% endblock %}

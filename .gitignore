@@ -1,0 +1,15 @@
+.env
+instance/
+*.db
+*.sqlite3
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+tests/e2e/screenshots/
+tests/e2e/vendor/
+node_modules/
+.venv/
+venv/
+*.log

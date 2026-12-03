@@ -1,0 +1,32 @@
+[
+  {
+    "id": "P01",
+    "expected_level": "Low",
+    "text": "I have a mild headache and slight fatigue since this morning, nothing too bad."
+  },
+  {
+    "id": "P02",
+    "expected_level": "Low",
+    "text": "I have a sore throat and a little cough, it's mild."
+  },
+  {
+    "id": "P03",
+    "expected_level": "Medium",
+    "text": "I've had a high fever and body ache for the last 3 days, and I also feel nauseous."
+  },
+  {
+    "id": "P04",
+    "expected_level": "High",
+    "text": "I have moderate abdominal pain and vomiting since yesterday, it's uncomfortable."
+  },
+  {
+    "id": "P05",
+    "expected_level": "High",
+    "text": "I am having severe chest pain and difficulty breathing right now."
+  },
+  {
+    "id": "P06",
+    "expected_level": "High",
+    "text": "My grandmother suddenly lost consciousness and is confused, please help."
+  }
+]

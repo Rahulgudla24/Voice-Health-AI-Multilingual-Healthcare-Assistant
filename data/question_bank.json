@@ -1,0 +1,1309 @@
+{
+  "_doc": "Language-independent question bank. Texts live in data/languages/<code>.json under questions.<id>. priority: lower = asked earlier. critical: red-flag screening, asked before non-critical questions of any cluster. optional: asked only if turn budget remains and the provisional level is Medium or higher. type: text|yesno|number|duration|temperature|severity|sex|age|conditions. effects: what a yes/no answer does to the facts (add/negate canonical symptoms, set slots). when: show only if the conditions hold (any_symptom, slot_unknown, slot_eq, age_between [unknown age passes]). fills: the fact this question would provide (skip the question when it is already known, e.g. from the first message or a document). Order of asking: critical (red-flag screening) first, then by priority: duration 10, severity 20, age 21, sex 22, pregnancy 23, conditions 25, cluster follow-ups 26+, optional last. With the default budget of 6 follow-ups the essential context (duration, severity, age) is therefore asked before nice-to-have questions.",
+  "core": [
+    {
+      "id": "core.symptoms",
+      "slot": "symptoms",
+      "type": "text",
+      "priority": 0
+    },
+    {
+      "id": "core.duration",
+      "slot": "duration",
+      "type": "duration",
+      "priority": 10
+    },
+    {
+      "id": "core.severity",
+      "slot": "severity",
+      "type": "severity",
+      "priority": 20
+    },
+    {
+      "id": "core.age",
+      "slot": "age",
+      "type": "age",
+      "priority": 21
+    },
+    {
+      "id": "core.sex",
+      "slot": "sex",
+      "type": "sex",
+      "priority": 22,
+      "when": {
+        "any_symptom": [
+          "abdominal pain",
+          "back pain",
+          "burning urination",
+          "blood in urine",
+          "vomiting",
+          "nausea",
+          "dizziness",
+          "headache",
+          "severe bleeding",
+          "rash"
+        ],
+        "age_between": [
+          12,
+          55
+        ]
+      }
+    },
+    {
+      "id": "core.pregnancy",
+      "slot": "pregnant",
+      "type": "yesno",
+      "priority": 23,
+      "when": {
+        "slot_eq": {
+          "sex": "female"
+        },
+        "age_between": [
+          12,
+          55
+        ]
+      },
+      "effects": {
+        "yes": {
+          "set": {
+            "pregnant": true
+          }
+        },
+        "no": {
+          "set": {
+            "pregnant": false
+          }
+        }
+      }
+    },
+    {
+      "id": "core.conditions",
+      "slot": "conditions",
+      "type": "conditions",
+      "priority": 25
+    },
+    {
+      "id": "core.medications",
+      "slot": "medications",
+      "type": "text",
+      "priority": 80,
+      "optional": true
+    },
+    {
+      "id": "core.allergies",
+      "slot": "allergies",
+      "type": "text",
+      "priority": 85,
+      "optional": true
+    }
+  ],
+  "clusters": {
+    "fever": {
+      "triggers": [
+        "fever",
+        "high fever",
+        "chills"
+      ],
+      "questions": [
+        {
+          "id": "fever.neck",
+          "slot": "fever.neck",
+          "type": "yesno",
+          "priority": 22,
+          "critical": true,
+          "effects": {
+            "yes": {
+              "add_symptoms": [
+                "stiff neck"
+              ]
+            },
+            "no": {
+              "negate_symptoms": [
+                "stiff neck"
+              ]
+            }
+          }
+        },
+        {
+          "id": "fever.max_temp",
+          "slot": "fever.max_temp",
+          "type": "temperature",
+          "priority": 30,
+          "fills": "temperature_c"
+        },
+        {
+          "id": "fever.rash",
+          "slot": "fever.rash",
+          "type": "yesno",
+          "priority": 34,
+          "effects": {
+            "yes": {
+              "add_symptoms": [
+                "rash"
+              ]
+            },
+            "no": {
+              "negate_symptoms": [
+                "rash"
+              ]
+            }
+          }
+        },
+        {
+          "id": "fever.chills",
+          "slot": "fever.chills",
+          "type": "yesno",
+          "priority": 50,
+          "effects": {
+            "yes": {
+              "add_symptoms": [
+                "chills"
+              ]
+            },
+            "no": {
+              "negate_symptoms": [
+                "chills"
+              ]
+            }
+          }
+        },
+        {
+          "id": "fever.exposure",
+          "slot": "fever.mosquito_exposure",
+          "type": "yesno",
+          "priority": 54,
+          "optional": true,
+          "effects": {
+            "yes": {
+              "set": {
+                "fever.mosquito_exposure": true
+              }
+            },
+            "no": {
+              "set": {
+                "fever.mosquito_exposure": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "chest": {
+      "triggers": [
+        "chest pain",
+        "palpitations"
+      ],
+      "questions": [
+        {
+          "id": "chest.breathless",
+          "slot": "chest.breathless",
+          "type": "yesno",
+          "priority": 12,
+          "critical": true,
+          "effects": {
+            "yes": {
+              "add_symptoms": [
+                "difficulty breathing"
+              ]
+            },
+            "no": {
+              "negate_symptoms": [
+                "difficulty breathing"
+              ]
+            }
+          }
+        },
+        {
+          "id": "chest.radiation",
+          "slot": "chest.radiation",
+          "type": "yesno",
+          "priority": 14,
+          "critical": true,
+          "effects": {
+            "yes": {
+              "set": {
+                "chest.radiation": true
+              }
+            },
+            "no": {
+              "set": {
+                "chest.radiation": false
+              }
+            }
+          }
+        },
+        {
+          "id": "chest.sweating",
+          "slot": "chest.sweating",
+          "type": "yesno",
+          "priority": 16,
+          "critical": true,
+          "effects": {
+            "yes": {
+              "add_symptoms": [
+                "sweating"
+              ]
+            },
+            "no": {
+              "negate_symptoms": [
+                "sweating"
+              ]
+            }
+          }
+        },
+        {
+          "id": "chest.exertion",
+          "slot": "chest.exertional",
+          "type": "yesno",
+          "priority": 36,
+          "effects": {
+            "yes": {
+              "set": {
+                "chest.exertional": true
+              }
+            },
+            "no": {
+              "set": {
+                "chest.exertional": false
+              }
+            }
+          }
+        },
+        {
+          "id": "chest.duration",
+          "slot": "chest.duration",
+          "type": "duration",
+          "priority": 38,
+          "fills": "duration"
+        }
+      ]
+    },
+    "abdomen": {
+      "triggers": [
+        "abdominal pain"
+      ],
+      "questions": [
+        {
+          "id": "abd.blood",
+          "slot": "abd.blood",
+          "type": "yesno",
+          "priority": 18,
+          "critical": true,
+          "effects": {
+            "yes": {
+              "add_symptoms": [
+                "blood in stool"
+              ]
+            },
+            "no": {
+              "negate_symptoms": [
+                "blood in stool"
+              ]
+            }
+          }
+        },
+        {
+          "id": "abd.location",
+          "slot": "abd.location",
+          "type": "text",
+          "priority": 24
+        },
+        {
+          "id": "abd.vomiting",
+          "slot": "abd.vomiting",
+          "type": "yesno",
+          "priority": 26,
+          "effects": {
+            "yes": {
+              "add_symptoms": [
+                "vomiting"
+              ]
+            },
+            "no": {
+              "negate_symptoms": [
+                "vomiting"
+              ]
+            }
+          }
+        },
+        {
+          "id": "abd.last_meal",
+          "slot": "abd.last_meal",
+          "type": "text",
+          "priority": 52,
+          "optional": true
+        }
+      ]
+    },
+    "headache": {
+      "triggers": [
+        "headache",
+        "sudden severe headache"
+      ],
+      "questions": [
+        {
+          "id": "head.sudden",
+          "slot": "head.sudden",
+          "type": "yesno",
+          "priority": 13,
+          "critical": true,
+          "effects": {
+            "yes": {
+              "add_symptoms": [
+                "sudden severe headache"
+              ]
+            },
+            "no": {
+              "negate_symptoms": [
+                "sudden severe headache"
+              ]
+            }
+          }
+        },
+        {
+          "id": "head.neck",
+          "slot": "head.neck",
+          "type": "yesno",
+          "priority": 15,
+          "critical": true,
+          "effects": {
+            "yes": {
+              "add_symptoms": [
+                "stiff neck"
+              ]
+            },
+            "no": {
+              "negate_symptoms": [
+                "stiff neck"
+              ]
+            }
+          }
+        },
+        {
+          "id": "head.vision",
+          "slot": "head.vision",
+          "type": "yesno",
+          "priority": 17,
+          "critical": true,
+          "effects": {
+            "yes": {
+              "add_symptoms": [
+                "vision change"
+              ]
+            },
+            "no": {
+              "negate_symptoms": [
+                "vision change"
+              ]
+            }
+          }
+        },
+        {
+          "id": "head.trauma",
+          "slot": "head.trauma",
+          "type": "yesno",
+          "priority": 33,
+          "effects": {
+            "yes": {
+              "set": {
+                "head.trauma": true
+              }
+            },
+            "no": {
+              "set": {
+                "head.trauma": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "cough": {
+      "triggers": [
+        "cough",
+        "cold",
+        "wheezing"
+      ],
+      "questions": [
+        {
+          "id": "cough.blood",
+          "slot": "cough.blood",
+          "type": "yesno",
+          "priority": 14,
+          "critical": true,
+          "effects": {
+            "yes": {
+              "add_symptoms": [
+                "coughing blood"
+              ]
+            },
+            "no": {
+              "negate_symptoms": [
+                "coughing blood"
+              ]
+            }
+          }
+        },
+        {
+          "id": "cough.breath",
+          "slot": "cough.breath",
+          "type": "yesno",
+          "priority": 16,
+          "critical": true,
+          "effects": {
+            "yes": {
+              "add_symptoms": [
+                "difficulty breathing"
+              ]
+            },
+            "no": {
+              "negate_symptoms": [
+                "difficulty breathing"
+              ]
+            }
+          }
+        },
+        {
+          "id": "cough.wheeze",
+          "slot": "cough.wheeze",
+          "type": "yesno",
+          "priority": 32,
+          "effects": {
+            "yes": {
+              "add_symptoms": [
+                "wheezing"
+              ]
+            },
+            "no": {
+              "negate_symptoms": [
+                "wheezing"
+              ]
+            }
+          }
+        },
+        {
+          "id": "cough.fever",
+          "slot": "cough.fever",
+          "type": "yesno",
+          "priority": 35,
+          "effects": {
+            "yes": {
+              "add_symptoms": [
+                "fever"
+              ]
+            },
+            "no": {
+              "negate_symptoms": [
+                "fever"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "breathing": {
+      "triggers": [
+        "difficulty breathing"
+      ],
+      "questions": [
+        {
+          "id": "breath.lips",
+          "slot": "breath.lips",
+          "type": "yesno",
+          "priority": 11,
+          "critical": true,
+          "effects": {
+            "yes": {
+              "add_symptoms": [
+                "blue lips"
+              ]
+            },
+            "no": {
+              "negate_symptoms": [
+                "blue lips"
+              ]
+            }
+          }
+        },
+        {
+          "id": "breath.rest",
+          "slot": "breath.at_rest",
+          "type": "yesno",
+          "priority": 12,
+          "critical": true,
+          "effects": {
+            "yes": {
+              "set": {
+                "breath.at_rest": true
+              }
+            },
+            "no": {
+              "set": {
+                "breath.at_rest": false
+              }
+            }
+          }
+        },
+        {
+          "id": "breath.chest",
+          "slot": "breath.chest",
+          "type": "yesno",
+          "priority": 13,
+          "critical": true,
+          "effects": {
+            "yes": {
+              "add_symptoms": [
+                "chest pain"
+              ]
+            },
+            "no": {
+              "negate_symptoms": [
+                "chest pain"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "gi": {
+      "triggers": [
+        "vomiting",
+        "nausea",
+        "diarrhea"
+      ],
+      "questions": [
+        {
+          "id": "gi.blood_vomit",
+          "slot": "gi.blood_vomit",
+          "type": "yesno",
+          "priority": 15,
+          "critical": true,
+          "when": {
+            "any_symptom": [
+              "vomiting",
+              "nausea"
+            ]
+          },
+          "effects": {
+            "yes": {
+              "add_symptoms": [
+                "vomiting blood"
+              ]
+            },
+            "no": {
+              "negate_symptoms": [
+                "vomiting blood"
+              ]
+            }
+          }
+        },
+        {
+          "id": "gi.blood_stool",
+          "slot": "gi.blood_stool",
+          "type": "yesno",
+          "priority": 16,
+          "critical": true,
+          "when": {
+            "any_symptom": [
+              "diarrhea"
+            ]
+          },
+          "effects": {
+            "yes": {
+              "add_symptoms": [
+                "blood in stool"
+              ]
+            },
+            "no": {
+              "negate_symptoms": [
+                "blood in stool"
+              ]
+            }
+          }
+        },
+        {
+          "id": "gi.fluids",
+          "slot": "gi.keeps_fluids",
+          "type": "yesno",
+          "priority": 28,
+          "effects": {
+            "yes": {
+              "set": {
+                "gi.keeps_fluids": true
+              }
+            },
+            "no": {
+              "set": {
+                "gi.keeps_fluids": false
+              },
+              "add_symptoms": [
+                "dehydration"
+              ]
+            }
+          }
+        },
+        {
+          "id": "gi.urine",
+          "slot": "gi.low_urine",
+          "type": "yesno",
+          "priority": 30,
+          "effects": {
+            "yes": {
+              "add_symptoms": [
+                "dehydration"
+              ]
+            },
+            "no": {
+              "negate_symptoms": [
+                "dehydration"
+              ]
+            }
+          }
+        },
+        {
+          "id": "gi.count",
+          "slot": "gi.episodes",
+          "type": "number",
+          "priority": 42,
+          "optional": true
+        }
+      ]
+    },
+    "dizziness": {
+      "triggers": [
+        "dizziness"
+      ],
+      "questions": [
+        {
+          "id": "diz.faint",
+          "slot": "diz.faint",
+          "type": "yesno",
+          "priority": 14,
+          "critical": true,
+          "effects": {
+            "yes": {
+              "add_symptoms": [
+                "loss of consciousness"
+              ]
+            },
+            "no": {
+              "negate_symptoms": [
+                "loss of consciousness"
+              ]
+            }
+          }
+        },
+        {
+          "id": "diz.weakness",
+          "slot": "diz.weakness",
+          "type": "yesno",
+          "priority": 16,
+          "critical": true,
+          "effects": {
+            "yes": {
+              "add_symptoms": [
+                "stroke symptoms"
+              ]
+            },
+            "no": {
+              "negate_symptoms": [
+                "stroke symptoms"
+              ]
+            }
+          }
+        },
+        {
+          "id": "diz.spin",
+          "slot": "diz.spinning",
+          "type": "yesno",
+          "priority": 40,
+          "effects": {
+            "yes": {
+              "set": {
+                "diz.spinning": true
+              }
+            },
+            "no": {
+              "set": {
+                "diz.spinning": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "rash": {
+      "triggers": [
+        "rash"
+      ],
+      "questions": [
+        {
+          "id": "rash.allergy",
+          "slot": "rash.allergy",
+          "type": "yesno",
+          "priority": 13,
+          "critical": true,
+          "effects": {
+            "yes": {
+              "add_symptoms": [
+                "severe allergic reaction"
+              ]
+            },
+            "no": {
+              "negate_symptoms": [
+                "severe allergic reaction"
+              ]
+            }
+          }
+        },
+        {
+          "id": "rash.spread",
+          "slot": "rash.spreading",
+          "type": "yesno",
+          "priority": 38,
+          "effects": {
+            "yes": {
+              "set": {
+                "rash.spreading": true
+              }
+            },
+            "no": {
+              "set": {
+                "rash.spreading": false
+              }
+            }
+          }
+        },
+        {
+          "id": "rash.itch",
+          "slot": "rash.itchy",
+          "type": "yesno",
+          "priority": 48,
+          "optional": true,
+          "effects": {
+            "yes": {
+              "set": {
+                "rash.itchy": true
+              }
+            },
+            "no": {
+              "set": {
+                "rash.itchy": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "urinary": {
+      "triggers": [
+        "burning urination",
+        "blood in urine"
+      ],
+      "questions": [
+        {
+          "id": "urine.fever",
+          "slot": "urine.fever",
+          "type": "yesno",
+          "priority": 26,
+          "effects": {
+            "yes": {
+              "add_symptoms": [
+                "fever"
+              ]
+            },
+            "no": {
+              "negate_symptoms": [
+                "fever"
+              ]
+            }
+          }
+        },
+        {
+          "id": "urine.back",
+          "slot": "urine.back",
+          "type": "yesno",
+          "priority": 28,
+          "effects": {
+            "yes": {
+              "add_symptoms": [
+                "back pain"
+              ]
+            },
+            "no": {
+              "negate_symptoms": [
+                "back pain"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "pain": {
+      "triggers": [
+        "joint pain",
+        "body ache"
+      ],
+      "questions": [
+        {
+          "id": "pain.weak",
+          "slot": "pain.weakness",
+          "type": "yesno",
+          "priority": 17,
+          "critical": true,
+          "effects": {
+            "yes": {
+              "add_symptoms": [
+                "sudden weakness"
+              ]
+            },
+            "no": {
+              "negate_symptoms": [
+                "sudden weakness"
+              ]
+            }
+          }
+        },
+        {
+          "id": "pain.injury",
+          "slot": "pain.injury",
+          "type": "yesno",
+          "priority": 36,
+          "effects": {
+            "yes": {
+              "set": {
+                "pain.injury": true
+              }
+            },
+            "no": {
+              "set": {
+                "pain.injury": false
+              }
+            }
+          }
+        },
+        {
+          "id": "pain.fever",
+          "slot": "pain.fever",
+          "type": "yesno",
+          "priority": 44,
+          "effects": {
+            "yes": {
+              "add_symptoms": [
+                "fever"
+              ]
+            },
+            "no": {
+              "negate_symptoms": [
+                "fever"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "fatigue": {
+      "triggers": [
+        "fatigue",
+        "loss of appetite",
+        "sweating"
+      ],
+      "questions": [
+        {
+          "id": "fatigue.fever",
+          "slot": "fatigue.fever",
+          "type": "yesno",
+          "priority": 44,
+          "effects": {
+            "yes": {
+              "add_symptoms": [
+                "fever"
+              ]
+            },
+            "no": {
+              "negate_symptoms": [
+                "fever"
+              ]
+            }
+          }
+        },
+        {
+          "id": "fatigue.weightloss",
+          "slot": "fatigue.weight_loss",
+          "type": "yesno",
+          "priority": 46,
+          "optional": true,
+          "effects": {
+            "yes": {
+              "set": {
+                "fatigue.weight_loss": true
+              }
+            },
+            "no": {
+              "set": {
+                "fatigue.weight_loss": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "tooth": {
+      "triggers": [
+        "tooth pain"
+      ],
+      "questions": [
+        {
+          "id": "tooth.swelling",
+          "slot": "tooth.swelling",
+          "type": "yesno",
+          "priority": 18,
+          "critical": true,
+          "effects": {
+            "yes": {
+              "add_symptoms": [
+                "swelling"
+              ]
+            },
+            "no": {
+              "negate_symptoms": [
+                "swelling"
+              ]
+            }
+          }
+        },
+        {
+          "id": "tooth.biting",
+          "slot": "tooth.biting",
+          "type": "yesno",
+          "priority": 40,
+          "critical": false
+        }
+      ]
+    },
+    "nose": {
+      "triggers": [
+        "nose pain"
+      ],
+      "questions": [
+        {
+          "id": "nose.injury",
+          "slot": "nose.injury",
+          "type": "yesno",
+          "priority": 18,
+          "critical": true
+        },
+        {
+          "id": "nose.bleeding",
+          "slot": "nose.bleeding",
+          "type": "yesno",
+          "priority": 35,
+          "critical": false
+        }
+      ]
+    },
+    "shoulder": {
+      "triggers": [
+        "shoulder pain"
+      ],
+      "questions": [
+        {
+          "id": "shoulder.injury",
+          "slot": "shoulder.injury",
+          "type": "yesno",
+          "priority": 18,
+          "critical": true
+        },
+        {
+          "id": "shoulder.movement",
+          "slot": "shoulder.movement",
+          "type": "yesno",
+          "priority": 38,
+          "critical": false
+        }
+      ]
+    },
+    "hand": {
+      "triggers": [
+        "hand pain"
+      ],
+      "questions": [
+        {
+          "id": "hand.injury",
+          "slot": "hand.injury",
+          "type": "yesno",
+          "priority": 18,
+          "critical": true
+        },
+        {
+          "id": "hand.sensation",
+          "slot": "hand.sensation",
+          "type": "yesno",
+          "priority": 38,
+          "critical": false
+        }
+      ]
+    },
+    "leg": {
+      "triggers": [
+        "leg pain"
+      ],
+      "questions": [
+        {
+          "id": "leg.swelling",
+          "slot": "leg.swelling",
+          "type": "yesno",
+          "priority": 14,
+          "critical": true,
+          "effects": {
+            "yes": {
+              "add_symptoms": [
+                "swelling"
+              ]
+            },
+            "no": {
+              "negate_symptoms": [
+                "swelling"
+              ]
+            }
+          }
+        },
+        {
+          "id": "leg.walking",
+          "slot": "leg.walking",
+          "type": "yesno",
+          "priority": 34,
+          "critical": false
+        }
+      ]
+    },
+    "neck": {
+      "triggers": [
+        "neck pain"
+      ],
+      "questions": [
+        {
+          "id": "neck.injury",
+          "slot": "neck.injury",
+          "type": "yesno",
+          "priority": 16,
+          "critical": true
+        },
+        {
+          "id": "neck.neuro",
+          "slot": "neck.neuro",
+          "type": "yesno",
+          "priority": 30,
+          "critical": false,
+          "effects": {
+            "yes": {
+              "add_symptoms": [
+                "sudden weakness"
+              ]
+            },
+            "no": {
+              "negate_symptoms": [
+                "sudden weakness"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "ear": {
+      "triggers": [
+        "ear pain"
+      ],
+      "questions": [
+        {
+          "id": "ear.discharge",
+          "slot": "ear.discharge",
+          "type": "yesno",
+          "priority": 18,
+          "critical": true
+        },
+        {
+          "id": "ear.hearing",
+          "slot": "ear.hearing",
+          "type": "yesno",
+          "priority": 38,
+          "critical": false
+        }
+      ]
+    },
+    "eye": {
+      "triggers": [
+        "eye pain"
+      ],
+      "questions": [
+        {
+          "id": "eye.vision",
+          "slot": "eye.vision",
+          "type": "yesno",
+          "priority": 12,
+          "critical": true,
+          "effects": {
+            "yes": {
+              "add_symptoms": [
+                "vision change"
+              ]
+            },
+            "no": {
+              "negate_symptoms": [
+                "vision change"
+              ]
+            }
+          }
+        },
+        {
+          "id": "eye.injury",
+          "slot": "eye.injury",
+          "type": "yesno",
+          "priority": 28,
+          "critical": false
+        }
+      ]
+    },
+    "bp": {
+      "triggers": [
+        "high blood pressure",
+        "low blood pressure"
+      ],
+      "questions": [
+        {
+          "id": "bp.reading",
+          "slot": "bp.reading",
+          "type": "text",
+          "priority": 16,
+          "critical": true
+        },
+        {
+          "id": "bp.symptoms",
+          "slot": "bp.symptoms",
+          "type": "yesno",
+          "priority": 28,
+          "critical": false
+        }
+      ]
+    },
+    "glucose": {
+      "triggers": [
+        "high blood sugar",
+        "low blood sugar"
+      ],
+      "questions": [
+        {
+          "id": "glucose.reading",
+          "slot": "glucose.reading",
+          "type": "text",
+          "priority": 16,
+          "critical": true
+        },
+        {
+          "id": "glucose.symptoms",
+          "slot": "glucose.symptoms",
+          "type": "yesno",
+          "priority": 28,
+          "critical": false
+        }
+      ]
+    },
+    "back": {
+      "triggers": [
+        "back pain"
+      ],
+      "questions": [
+        {
+          "id": "back.injury",
+          "slot": "back.injury",
+          "type": "yesno",
+          "priority": 17,
+          "critical": true
+        },
+        {
+          "id": "back.neuro",
+          "slot": "back.neuro",
+          "type": "yesno",
+          "priority": 19,
+          "critical": true,
+          "effects": {
+            "yes": {
+              "add_symptoms": [
+                "sudden weakness"
+              ]
+            },
+            "no": {
+              "negate_symptoms": [
+                "sudden weakness"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "throat": {
+      "triggers": [
+        "sore throat"
+      ],
+      "questions": [
+        {
+          "id": "throat.swallow",
+          "slot": "throat.swallow",
+          "type": "yesno",
+          "priority": 16,
+          "critical": true,
+          "effects": {
+            "yes": {
+              "add_symptoms": [
+                "difficulty breathing"
+              ]
+            },
+            "no": {
+              "negate_symptoms": [
+                "difficulty breathing"
+              ]
+            }
+          }
+        },
+        {
+          "id": "throat.voice",
+          "slot": "throat.voice",
+          "type": "yesno",
+          "priority": 36
+        }
+      ]
+    },
+    "itching": {
+      "triggers": [
+        "itching"
+      ],
+      "questions": [
+        {
+          "id": "itching.trigger",
+          "slot": "itching.trigger",
+          "type": "text",
+          "priority": 38
+        },
+        {
+          "id": "itching.swelling",
+          "slot": "itching.swelling",
+          "type": "yesno",
+          "priority": 14,
+          "critical": true,
+          "effects": {
+            "yes": {
+              "add_symptoms": [
+                "severe allergic reaction"
+              ]
+            },
+            "no": {
+              "negate_symptoms": [
+                "severe allergic reaction"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

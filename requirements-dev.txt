@@ -1,0 +1,6 @@
+-r requirements.txt
+pytest==9.1.1
+playwright==1.63.0
+reportlab==5.0.1        # builds the synthetic PDF test documents
+scipy==1.18.1           # synthetic test audio
+# Optional: `pip install axe-core-python` is NOT needed -- drop axe.min.js into tests/e2e/vendor/ to add axe to the a11y tests.

@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+{% macro icon(name) %}<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{ name }}"/></svg>{% endmacro %}
+{% block body %}
+<header class="top">
+  <div class="top__row">
+    <h1 class="brand"><img class="brand__mark" src="{{ url_for('static', filename='img/icon.svg') }}" alt="" width="28" height="28"><span data-i18n="app_title">{{ ui.app_title }}</span></h1>
+    <button type="button" class="chip" id="lang-chip" aria-haspopup="dialog">
+      {{ icon('globe') }}<span id="lang-chip-text">{{ meta.native }}</span>
+    </button>
+    <button type="button" class="iconbtn" id="menu-btn" aria-haspopup="dialog" aria-label="{{ ui.theme }}">{{ icon('menu') }}</button>
+  </div>
+  <p class="notice" id="disclaimer-strip" role="note">{{ icon('info') }}<span id="disclaimer-text"></span></p>
+</header>
+
+<div id="emergency-slot" class="emergency-slot" aria-live="assertive"></div>
+
+<main id="main" class="layout" tabindex="-1">
+  <section class="convo" aria-labelledby="convo-h">
+    <h2 id="convo-h" class="sr-only" data-i18n="tagline">{{ ui.tagline }}</h2>
+    <ol id="log" class="log" role="log" aria-live="polite" aria-relevant="additions" aria-label="{{ ui.tagline }}"></ol>
+    <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+
+    <div class="composer" id="composer">
+      <div class="progressline" id="progressline" hidden></div>
+      <div class="chips" id="chips" role="group" aria-label=""></div>
+      <p class="handsline" id="handsline" hidden></p>
+      <div class="rec" id="rec" hidden>
+        <span class="rec__dot" aria-hidden="true"></span>
+        <span class="rec__time" id="rec-time" role="timer" aria-live="off">0:00</span>
+        <span class="rec__live" id="rec-live" aria-hidden="true"></span>
+        <button type="button" class="btn btn--ghost" id="rec-cancel"></button>
+      </div>
+      <form id="composer-form" class="composer__form" autocomplete="off">
+        <div class="micwrap">
+          <canvas id="wave" class="micwrap__wave" width="160" height="160" aria-hidden="true"></canvas>
+          <button type="button" class="mic" id="mic" aria-pressed="false" aria-label="{{ ui.mic_start }}">{{ icon('mic') }}</button>
+        </div>
+        <div class="field">
+          <label for="msg" class="sr-only" data-i18n="input_label">{{ ui.input_label }}</label>
+          <textarea id="msg" rows="1" maxlength="2000" enterkeyhint="send" placeholder="{{ ui.input_placeholder }}" data-i18n-attr="placeholder:input_placeholder"></textarea>
+        </div>
+        <button type="submit" class="send" id="send" aria-label="{{ ui.send }}">{{ icon('send') }}</button>
+      </form>
+      <div class="composer__tools">
+        <button type="button" class="btn btn--quiet" id="assess-btn" data-i18n="assess_now">{{ ui.assess_now }}</button>
+        <button type="button" class="btn btn--quiet" id="attach-btn">{{ icon('clip') }}<span class="sr-only" data-i18n="upload_choose">{{ ui.upload_choose }}</span></button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="rail" id="rail" aria-label="{{ ui.upload_title }}">
+    <section class="rail__sec" id="facts-sec" hidden>
+      <h2 data-i18n="understood_title">{{ ui.understood_title }}</h2>
+      <dl class="facts" id="facts"></dl>
+    </section>
+    <section class="rail__sec" id="docs-sec">
+      <h2 data-i18n="upload_title">{{ ui.upload_title }}</h2>
+      <div class="drop" id="drop" tabindex="-1">
+        <p class="drop__hint" id="drop-hint"></p>
+        <p class="drop__over" data-i18n="drop_here">{{ ui.drop_here }}</p>
+        <div class="drop__btns">
+          <button type="button" class="btn" id="file-btn">{{ icon('file') }}<span data-i18n="upload_choose">{{ ui.upload_choose }}</span></button>
+        </div>
+        <input type="file" id="file-input" class="sr-only" tabindex="-1" multiple accept=".pdf,.doc,.docx" aria-label="{{ ui.upload_choose }}">
+      </div>
+      <ul class="docs" id="docs"></ul>
+    </section>
+  </aside>
+</main>
+
+<dialog id="auth-dlg" class="dlg" aria-labelledby="auth-h" aria-describedby="auth-intro">
+  <form id="auth-form" class="dlg__body" novalidate>
+    <a class="sos" id="auth-sos" href="tel:112">{{ icon('phone') }}<span id="auth-sos-text"></span></a>
+    <h2 id="auth-h"></h2>
+    <p id="auth-intro" class="muted" data-i18n="auth_intro">{{ ui.auth_intro }}</p>
+    <label class="select" id="auth-lang-row"><span data-i18n="language_change">{{ ui.language_change }}</span><select id="auth-lang"></select></label>
+    <div class="fieldrow" id="auth-name-row" hidden>
+      <label for="auth-name" data-i18n="auth_name">{{ ui.auth_name }}</label>
+      <input id="auth-name" name="name" type="text" autocomplete="name" maxlength="80">
+    </div>
+    <div class="fieldrow">
+      <label for="auth-email" data-i18n="auth_email">{{ ui.auth_email }}</label>
+      <input id="auth-email" name="email" type="email" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" required>
+    </div>
+    <div class="fieldrow">
+      <label for="auth-pw" data-i18n="auth_password">{{ ui.auth_password }}</label>
+      <input id="auth-pw" name="password" type="password" autocomplete="current-password" maxlength="128" required aria-describedby="auth-hint">
+      <label class="check check--small"><input type="checkbox" id="auth-toggle"><span id="auth-toggle-text" data-i18n="auth_show">{{ ui.auth_show }}</span></label>
+      <p id="auth-hint" class="hint" hidden data-i18n="auth_password_hint">{{ ui.auth_password_hint }}</p>
+    </div>
+    <p id="auth-err" class="formerr" role="alert" hidden></p>
+    <div class="dlg__row"><button type="submit" class="btn btn--primary" id="auth-submit"></button></div>
+    <button type="button" class="linkbtn" id="auth-switch"></button>
+    <button type="button" class="linkbtn" id="auth-guest" hidden data-i18n="auth_guest">{{ ui.auth_guest }}</button>
+  </form>
+</dialog>
+
+<dialog id="consent" class="dlg" aria-labelledby="consent-h" aria-describedby="consent-b">
+  <form method="dialog" id="consent-form" class="dlg__body">
+    <h2 id="consent-h" data-i18n="consent_title">{{ ui.consent_title }}</h2>
+    <p id="consent-b"></p>
+    <label class="check" id="consent-alerts-row" hidden><input type="checkbox" id="consent-alerts"><span data-i18n="consent_alerts">{{ ui.consent_alerts }}</span></label>
+    <label class="check" id="consent-loc-row" hidden><input type="checkbox" id="consent-loc"><span data-i18n="consent_location">{{ ui.consent_location }}</span></label>
+    <div class="dlg__row">
+      <button type="submit" class="btn btn--primary" id="consent-ok" data-i18n="consent_accept">{{ ui.consent_accept }}</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="lang-dlg" class="dlg" aria-labelledby="lang-h">
+  <div class="dlg__body">
+    <h2 id="lang-h" data-i18n="language_change">{{ ui.language_change }}</h2>
+    <p class="muted" id="lang-detected"></p>
+    <div class="langlist" id="lang-list" role="group" aria-labelledby="lang-h"></div>
+    <div class="dlg__row"><button type="button" class="btn" data-close data-i18n="close">{{ ui.close }}</button></div>
+  </div>
+</dialog>
+
+<dialog id="menu-dlg" class="dlg" aria-labelledby="menu-h">
+  <div class="dlg__body">
+    <h2 id="menu-h" data-i18n="theme">{{ ui.theme }}</h2>
+    <div class="seg" role="group" aria-labelledby="menu-h" id="theme-seg">
+      <button type="button" class="seg__b" data-theme-set="auto" data-i18n="theme_auto">{{ ui.theme_auto }}</button>
+      <button type="button" class="seg__b" data-theme-set="light" data-i18n="theme_light">{{ ui.theme_light }}</button>
+      <button type="button" class="seg__b" data-theme-set="dark" data-i18n="theme_dark">{{ ui.theme_dark }}</button>
+    </div>
+    <h3 id="size-h" data-i18n="text_size">{{ ui.text_size }}</h3>
+    <div class="seg" role="group" aria-labelledby="size-h">
+      <button type="button" class="seg__b" id="size-down" data-i18n="text_smaller">{{ ui.text_smaller }}</button>
+      <button type="button" class="seg__b" id="size-up" data-i18n="text_larger">{{ ui.text_larger }}</button>
+    </div>
+    <label class="select" id="voice-row"><span data-i18n="voice_label">{{ ui.voice_label }}</span><select id="voice-select"></select></label>
+    <label class="check check--small" id="hands-row"><input type="checkbox" id="hands-toggle"><span data-i18n="handsfree_label">{{ ui.handsfree_label }}</span></label>
+    <p class="muted menuhint" data-i18n="handsfree_hint">{{ ui.handsfree_hint }}</p>
+    <label class="check check--small" id="online-row" hidden><input type="checkbox" id="online-toggle"><span data-i18n="online_voice_label">{{ ui.online_voice_label }}</span></label>
+    <label class="select" id="stt-row" hidden><span data-i18n="stt_label">{{ ui.stt_label }}</span><select id="stt-select"></select></label>
+    <label class="select"><span data-i18n="country_label">{{ ui.country_label }}</span><select id="country-select"></select></label>
+    <div class="acct" id="acct" hidden>
+      <p id="acct-name"></p>
+      <button type="button" class="btn" id="signout" data-i18n="auth_signout">{{ ui.auth_signout }}</button>
+    </div>
+    <nav class="menunav" aria-label="{{ ui.history }}">
+      <button type="button" class="btn" id="new-chat">{{ icon('plus') }}<span data-i18n="new_chat">{{ ui.new_chat }}</span></button>
+      <a class="btn" href="{{ url_for('web.history') }}">{{ icon('history') }}<span data-i18n="history">{{ ui.history }}</span></a>
+      <button type="button" class="btn btn--danger" id="delete-all">{{ icon('trash') }}<span data-i18n="delete_all">{{ ui.delete_all }}</span></button>
+    </nav>
+    <div class="dlg__row"><button type="button" class="btn" data-close data-i18n="close">{{ ui.close }}</button></div>
+  </div>
+</dialog>
+
+<dialog id="confirm-dlg" class="dlg" aria-labelledby="confirm-h" aria-describedby="confirm-help">
+  <form method="dialog" id="confirm-form" class="dlg__body">
+    <h2 id="confirm-h" data-i18n="confirm_transcript_title">{{ ui.confirm_transcript_title }}</h2>
+    <p id="confirm-help" class="muted" data-i18n="confirm_transcript_help">{{ ui.confirm_transcript_help }}</p>
+    <label for="confirm-text" class="sr-only" data-i18n="input_label">{{ ui.input_label }}</label>
+    <textarea id="confirm-text" rows="3" maxlength="2000"></textarea>
+    <div class="dlg__row">
+      <button type="button" class="btn" id="confirm-cancel" data-i18n="cancel">{{ ui.cancel }}</button>
+      <button type="submit" class="btn btn--primary" data-i18n="confirm">{{ ui.confirm }}</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="ask-dlg" class="dlg" aria-labelledby="ask-h">
+  <form method="dialog" class="dlg__body">
+    <h2 id="ask-h"></h2>
+    <div class="dlg__row">
+      <button type="button" class="btn" id="ask-no" data-i18n="cancel">{{ ui.cancel }}</button>
+      <button type="submit" class="btn btn--danger" id="ask-yes" data-i18n="delete">{{ ui.delete }}</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<noscript><p class="noscript">JavaScript is required to use this tool. In an emergency call 112.</p></noscript>
+<script type="module" src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

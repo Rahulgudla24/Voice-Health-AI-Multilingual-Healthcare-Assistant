@@ -1,0 +1,74 @@
+{
+ "_doc": "Emergency numbers. 'verified' means checked against an official/news source on 'verified_on'; others are widely published numbers that must be re-checked before real-world use in that country. India: a Supreme Court order of 2026-05-29 (SaveLIFE Foundation v. Union of India) directed all States/UTs to integrate 100/101/102/108 etc. into 112 within three months, so 112 is shown first and 108 as the ambulance number where it is still active.",
+ "default": "IN",
+ "countries": {
+  "IN": {
+   "name": "India",
+   "emergency": "112",
+   "ambulance": "108",
+   "mental_helpline": "14416",
+   "mental_helpline_alt": "1800-891-4416",
+   "verified": true,
+   "verified_on": "2026-10-29",
+   "sources": [
+    {
+     "id": "livelaw_112",
+     "title": "Right to trauma care part of right to life: Supreme Court directs integration of emergency helplines into 112",
+     "publisher": "LiveLaw",
+     "url": "https://www.livelaw.in/top-stories/trauma-care-part-of-right-to-life-supreme-court-directs-to-integrate-emergency-helplines-into-112-implement-pm-rahat-good-samaritan-scheme-536001",
+     "retrieved": "2026-10-29",
+     "for": "emergency"
+    },
+    {
+     "id": "iitk_telemanas",
+     "title": "Tele-MANAS (24x7 tele-mental-health helpline 14416 / 1800-891-4416)",
+     "publisher": "IIT Kanpur Counselling Service",
+     "url": "https://iitk.ac.in/counsel/TeleManas.php",
+     "retrieved": "2026-10-29",
+     "for": "mental"
+    }
+   ]
+  },
+  "US": {
+   "name": "United States",
+   "emergency": "911",
+   "ambulance": null,
+   "mental_helpline": "988",
+   "verified": false,
+   "sources": []
+  },
+  "CA": {
+   "name": "Canada",
+   "emergency": "911",
+   "ambulance": null,
+   "mental_helpline": "988",
+   "verified": false,
+   "sources": []
+  },
+  "GB": {
+   "name": "United Kingdom",
+   "emergency": "999",
+   "ambulance": null,
+   "mental_helpline": "116 123",
+   "verified": false,
+   "sources": []
+  },
+  "AU": {
+   "name": "Australia",
+   "emergency": "000",
+   "ambulance": null,
+   "mental_helpline": "13 11 14",
+   "verified": false,
+   "sources": []
+  },
+  "OTHER": {
+   "name": "Other",
+   "emergency": "112",
+   "ambulance": null,
+   "mental_helpline": null,
+   "verified": false,
+   "sources": [],
+   "note": "112 is the GSM emergency number on many mobile networks; check your local number."
+  }
+ }
+}

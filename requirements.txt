@@ -1,0 +1,30 @@
+# Core (versions are the ones the test-suite was run against)
+Flask==3.1.3
+Werkzeug==3.1.9
+cryptography==50.0.1
+python-dotenv==1.2.3
+click==8.1.8
+requests==2.34.2
+jsonschema==4.26.0
+numpy==2.5.3
+# Documents: validation, text extraction, OCR
+Pillow==12.3.0
+pdfplumber==0.11.10
+pypdfium2==5.13.0
+python-docx==1.2.0
+python-pptx==1.0.2
+pytesseract==0.3.13
+opencv-python-headless==5.0.0.93
+# Speech + fuzzy symptom correction.  The app still runs without these (typed input; exact-match correction),
+# but real voice input needs faster-whisper.  NOT installed in the build sandbox (no network) -- see README "Limitations".
+faster-whisper==1.1.1
+rapidfuzz==3.13.0
+# Cross-browser server voice for all six languages (online services; requires internet at playback time).
+edge-tts==7.2.7
+gTTS==2.5.4
+# Production WSGI servers (pick one)
+gunicorn==23.0.0; sys_platform != "win32"
+waitress==3.0.2
+
+# PostgreSQL driver for Supabase transaction pooler
+psycopg[binary]==3.2.10

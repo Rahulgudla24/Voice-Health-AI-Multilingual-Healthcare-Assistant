@@ -1,0 +1,1667 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "native": "English",
+    "script": "Latin",
+    "ranges": [
+      "0041-005A",
+      "0061-007A",
+      "00C0-024F"
+    ],
+    "whisper": "en",
+    "tts": "en-IN",
+    "html_lang": "en"
+  },
+  "asr_prompt": "A patient describes symptoms to a health assistant: fever, headache, cough, cold, sore throat, vomiting, nausea, diarrhoea, stomach pain, chest pain, breathlessness, dizziness, rash, body ache, joint pain, back pain, diabetes, blood pressure, asthma, pregnancy, paracetamol.",
+  "romanized": {
+    "age_markers": [],
+    "female": [],
+    "male": [],
+    "units": {},
+    "numbers": {},
+    "negations": [],
+    "yes": [],
+    "no": [],
+    "skip": [],
+    "finish": [],
+    "markers": [
+      "i",
+      "have",
+      "has",
+      "had",
+      "am",
+      "is",
+      "are",
+      "the",
+      "and",
+      "my",
+      "me",
+      "with",
+      "since",
+      "for",
+      "days",
+      "day",
+      "feel",
+      "feeling",
+      "also",
+      "very",
+      "little",
+      "bit",
+      "been",
+      "last",
+      "from",
+      "you",
+      "your",
+      "of",
+      "in",
+      "on",
+      "at",
+      "to",
+      "was",
+      "were",
+      "not",
+      "no",
+      "it",
+      "that",
+      "this",
+      "there",
+      "when",
+      "yes",
+      "please",
+      "help",
+      "pain",
+      "started",
+      "about",
+      "now",
+      "today",
+      "yesterday",
+      "weeks",
+      "week",
+      "hours",
+      "hour",
+      "years",
+      "old",
+      "male",
+      "female"
+    ],
+    "weak_markers": [],
+    "symptoms": {}
+  },
+  "symptoms": {
+    "fever": {
+      "display": "fever",
+      "variants": [
+        "fever",
+        "high temperature",
+        "feverish",
+        "pyrexia"
+      ]
+    },
+    "high fever": {
+      "display": "high fever",
+      "variants": [
+        "high fever",
+        "very high fever",
+        "severe fever",
+        "burning up",
+        "fever of 103",
+        "fever of 104",
+        "103 fever",
+        "104 fever"
+      ]
+    },
+    "chills": {
+      "display": "chills",
+      "variants": [
+        "chills",
+        "shivering",
+        "shivers",
+        "rigors"
+      ]
+    },
+    "headache": {
+      "display": "headache",
+      "variants": [
+        "headache",
+        "head ache",
+        "head pain",
+        "migraine",
+        "pain in my head"
+      ]
+    },
+    "sudden severe headache": {
+      "display": "sudden severe headache",
+      "variants": [
+        "worst headache of my life",
+        "worst headache ever",
+        "thunderclap headache",
+        "sudden severe headache"
+      ]
+    },
+    "fatigue": {
+      "display": "tiredness",
+      "variants": [
+        "fatigue",
+        "very tired",
+        "tiredness",
+        "tired",
+        "exhausted",
+        "weakness",
+        "feeling weak",
+        "lethargy",
+        "lethargic"
+      ]
+    },
+    "body ache": {
+      "display": "body ache",
+      "variants": [
+        "body ache",
+        "body aches",
+        "body pain",
+        "muscle pain",
+        "muscle ache",
+        "aching all over"
+      ]
+    },
+    "loss of appetite": {
+      "display": "loss of appetite",
+      "variants": [
+        "loss of appetite",
+        "no appetite",
+        "not hungry",
+        "not feeling hungry",
+        "poor appetite",
+        "cannot eat"
+      ]
+    },
+    "sweating": {
+      "display": "sweating",
+      "variants": [
+        "sweating",
+        "excessive sweating",
+        "cold sweat",
+        "sweaty",
+        "perspiring"
+      ]
+    },
+    "dizziness": {
+      "display": "dizziness",
+      "variants": [
+        "dizziness",
+        "dizzy",
+        "lightheaded",
+        "light headed",
+        "light-headed",
+        "giddy",
+        "vertigo",
+        "room is spinning"
+      ]
+    },
+    "cough": {
+      "display": "cough",
+      "variants": [
+        "cough",
+        "coughing",
+        "dry cough",
+        "wet cough"
+      ]
+    },
+    "coughing blood": {
+      "display": "coughing up blood",
+      "variants": [
+        "coughing blood",
+        "coughing up blood",
+        "cough with blood",
+        "blood in cough",
+        "blood in sputum",
+        "spitting blood"
+      ]
+    },
+    "cold": {
+      "display": "cold or runny nose",
+      "variants": [
+        "common cold",
+        "runny nose",
+        "blocked nose",
+        "stuffy nose",
+        "sneezing",
+        "cold symptoms",
+        "running nose"
+      ]
+    },
+    "sore throat": {
+      "display": "sore throat",
+      "variants": [
+        "sore throat",
+        "throat pain",
+        "pain in throat",
+        "scratchy throat",
+        "throat ache",
+        "painful throat"
+      ]
+    },
+    "wheezing": {
+      "display": "wheezing",
+      "variants": [
+        "wheezing",
+        "wheeze",
+        "whistling sound when breathing",
+        "whistling in chest"
+      ]
+    },
+    "difficulty breathing": {
+      "display": "difficulty breathing",
+      "variants": [
+        "difficulty breathing",
+        "difficulty in breathing",
+        "breathing difficulty",
+        "breathing problem",
+        "trouble breathing",
+        "can't breathe",
+        "cannot breathe",
+        "short of breath",
+        "shortness of breath",
+        "breathless",
+        "breathlessness",
+        "out of breath",
+        "gasping",
+        "hard to breathe",
+        "struggling to breathe"
+      ]
+    },
+    "chest pain": {
+      "display": "chest pain",
+      "variants": [
+        "chest pain",
+        "pain in chest",
+        "pain in my chest",
+        "chest tightness",
+        "tight chest",
+        "chest pressure",
+        "pressure in chest",
+        "chest discomfort",
+        "pain in the chest"
+      ]
+    },
+    "palpitations": {
+      "display": "palpitations",
+      "variants": [
+        "palpitations",
+        "palpitation",
+        "racing heart",
+        "heart racing",
+        "heart pounding",
+        "fast heartbeat",
+        "irregular heartbeat"
+      ]
+    },
+    "heart attack": {
+      "display": "heart attack",
+      "variants": [
+        "heart attack",
+        "having a heart attack",
+        "myocardial infarction",
+        "cardiac arrest"
+      ]
+    },
+    "vomiting": {
+      "display": "vomiting",
+      "variants": [
+        "vomiting",
+        "vomit",
+        "vomited",
+        "throwing up",
+        "threw up",
+        "throw up",
+        "being sick"
+      ]
+    },
+    "vomiting blood": {
+      "display": "vomiting blood",
+      "variants": [
+        "vomiting blood",
+        "vomited blood",
+        "blood in vomit",
+        "blood in my vomit",
+        "throwing up blood"
+      ]
+    },
+    "nausea": {
+      "display": "nausea",
+      "variants": [
+        "nausea",
+        "nauseous",
+        "nauseated",
+        "feeling sick",
+        "queasy",
+        "feel like vomiting"
+      ]
+    },
+    "diarrhea": {
+      "display": "loose stools",
+      "variants": [
+        "diarrhea",
+        "diarrhoea",
+        "loose motion",
+        "loose motions",
+        "loose stools",
+        "watery stools",
+        "runny stools"
+      ]
+    },
+    "blood in stool": {
+      "display": "blood in stool",
+      "variants": [
+        "blood in stool",
+        "blood in my stool",
+        "bloody stool",
+        "black stool",
+        "black stools",
+        "tarry stool",
+        "blood in motion"
+      ]
+    },
+    "abdominal pain": {
+      "display": "stomach pain",
+      "variants": [
+        "abdominal pain",
+        "stomach pain",
+        "stomach ache",
+        "stomachache",
+        "tummy pain",
+        "belly pain",
+        "pain in stomach",
+        "pain in my stomach",
+        "abdominal cramps",
+        "stomach cramps"
+      ]
+    },
+    "burning urination": {
+      "display": "burning when passing urine",
+      "variants": [
+        "burning urination",
+        "burning while urinating",
+        "burning when i urinate",
+        "burning sensation while passing urine",
+        "painful urination",
+        "pain while urinating",
+        "burning urine"
+      ]
+    },
+    "blood in urine": {
+      "display": "blood in urine",
+      "variants": [
+        "blood in urine",
+        "blood in my urine",
+        "bloody urine",
+        "red urine"
+      ]
+    },
+    "rash": {
+      "display": "skin rash",
+      "variants": [
+        "rash",
+        "skin rash",
+        "rashes",
+        "red spots",
+        "spots on skin",
+        "hives",
+        "skin eruption"
+      ]
+    },
+    "swelling": {
+      "display": "swelling",
+      "variants": [
+        "swelling",
+        "swollen",
+        "puffiness",
+        "swollen legs",
+        "swollen feet"
+      ]
+    },
+    "joint pain": {
+      "display": "joint pain",
+      "variants": [
+        "joint pain",
+        "joint pains",
+        "joint ache",
+        "aching joints",
+        "pain in joints"
+      ]
+    },
+    "back pain": {
+      "display": "back pain",
+      "variants": [
+        "back pain",
+        "backache",
+        "back ache",
+        "pain in my back",
+        "lower back pain"
+      ]
+    },
+    "severe bleeding": {
+      "display": "heavy bleeding",
+      "variants": [
+        "severe bleeding",
+        "heavy bleeding",
+        "bleeding heavily",
+        "bleeding a lot",
+        "bleeding will not stop",
+        "bleeding won't stop",
+        "bleeding profusely"
+      ]
+    },
+    "loss of consciousness": {
+      "display": "loss of consciousness",
+      "variants": [
+        "loss of consciousness",
+        "lost consciousness",
+        "unconscious",
+        "passed out",
+        "fainted",
+        "fainting",
+        "collapsed",
+        "not responding",
+        "unresponsive",
+        "blacked out"
+      ]
+    },
+    "seizure": {
+      "display": "seizure",
+      "variants": [
+        "seizure",
+        "seizures",
+        "convulsion",
+        "convulsions",
+        "fit",
+        "fits",
+        "epileptic attack"
+      ]
+    },
+    "confusion": {
+      "display": "confusion",
+      "variants": [
+        "confusion",
+        "confused",
+        "disoriented",
+        "not making sense",
+        "disorientation"
+      ]
+    },
+    "slurred speech": {
+      "display": "slurred speech",
+      "variants": [
+        "slurred speech",
+        "slurring",
+        "trouble speaking",
+        "cannot speak properly",
+        "difficulty speaking",
+        "speech is not clear"
+      ]
+    },
+    "sudden weakness": {
+      "display": "sudden weakness on one side",
+      "variants": [
+        "sudden weakness",
+        "sudden paralysis",
+        "weakness on one side",
+        "one side weak",
+        "arm and leg not working",
+        "cannot move my arm",
+        "can't move my leg",
+        "numbness in legs",
+        "cannot feel my legs",
+        "arm weakness"
+      ]
+    },
+    "stiff neck": {
+      "display": "stiff neck",
+      "variants": [
+        "stiff neck",
+        "neck stiffness",
+        "neck is stiff",
+        "cannot bend my neck",
+        "neck rigidity"
+      ]
+    },
+    "stroke symptoms": {
+      "display": "stroke warning signs",
+      "variants": [
+        "stroke symptoms",
+        "stroke",
+        "face drooping",
+        "drooping face",
+        "face is drooping",
+        "face drooped",
+        "facial droop",
+        "paralysis"
+      ]
+    },
+    "vision change": {
+      "display": "vision change",
+      "variants": [
+        "vision change",
+        "blurred vision",
+        "blurry vision",
+        "double vision",
+        "loss of vision",
+        "cannot see properly",
+        "vision problem",
+        "vision loss"
+      ]
+    },
+    "blue lips": {
+      "display": "blue lips",
+      "variants": [
+        "blue lips",
+        "lips turning blue",
+        "lips are blue",
+        "bluish lips",
+        "blue face",
+        "bluish skin"
+      ]
+    },
+    "severe allergic reaction": {
+      "display": "severe allergic reaction",
+      "variants": [
+        "severe allergic reaction",
+        "anaphylaxis",
+        "allergic reaction",
+        "swollen face",
+        "swelling of face",
+        "swelling of lips",
+        "swollen lips",
+        "swollen tongue",
+        "swelling of tongue",
+        "swelling of the throat"
+      ]
+    },
+    "suicidal thoughts": {
+      "display": "thoughts of ending your life",
+      "variants": [
+        "suicidal",
+        "suicide",
+        "kill myself",
+        "end my life",
+        "want to die",
+        "wanna die",
+        "do not want to live",
+        "don't want to live",
+        "hurt myself",
+        "better off dead"
+      ]
+    },
+    "dehydration": {
+      "display": "dehydration",
+      "variants": [
+        "dehydration",
+        "dehydrated",
+        "dry mouth",
+        "very thirsty",
+        "passing less urine",
+        "not passing urine",
+        "little urine"
+      ]
+    },
+    "tooth pain": {
+      "display": "tooth pain",
+      "variants": [
+        "tooth pain",
+        "toothache",
+        "teeth pain",
+        "pain in my teeth",
+        "dental pain"
+      ]
+    },
+    "nose pain": {
+      "display": "nose pain",
+      "variants": [
+        "nose pain",
+        "pain in nose",
+        "pain inside my nose",
+        "nasal pain"
+      ]
+    },
+    "shoulder pain": {
+      "display": "shoulder pain",
+      "variants": [
+        "shoulder pain",
+        "pain in shoulder",
+        "shoulder ache"
+      ]
+    },
+    "hand pain": {
+      "display": "hand pain",
+      "variants": [
+        "hand pain",
+        "pain in hand",
+        "pain in my hand"
+      ]
+    },
+    "leg pain": {
+      "display": "leg pain",
+      "variants": [
+        "leg pain",
+        "pain in leg",
+        "pain in my leg",
+        "legs hurting"
+      ]
+    },
+    "neck pain": {
+      "display": "neck pain",
+      "variants": [
+        "neck pain",
+        "pain in neck",
+        "neck ache"
+      ]
+    },
+    "ear pain": {
+      "display": "ear pain",
+      "variants": [
+        "ear pain",
+        "earache",
+        "pain in ear",
+        "pain in my ear"
+      ]
+    },
+    "eye pain": {
+      "display": "eye pain",
+      "variants": [
+        "eye pain",
+        "pain in eye",
+        "pain in my eye",
+        "eyes hurting"
+      ]
+    },
+    "itching": {
+      "display": "itching",
+      "variants": [
+        "itching",
+        "itchy skin",
+        "itchiness",
+        "skin itching"
+      ]
+    },
+    "high blood pressure": {
+      "display": "high blood pressure",
+      "variants": [
+        "high blood pressure",
+        "sudden bp high",
+        "bp is high",
+        "blood pressure is high",
+        "sudden high bp"
+      ]
+    },
+    "low blood pressure": {
+      "display": "low blood pressure",
+      "variants": [
+        "low blood pressure",
+        "sudden bp low",
+        "bp is low",
+        "blood pressure is low",
+        "sudden low bp"
+      ]
+    },
+    "high blood sugar": {
+      "display": "high blood sugar",
+      "variants": [
+        "high blood sugar",
+        "sudden diabetes high",
+        "blood sugar high",
+        "sugar level high",
+        "glucose high"
+      ]
+    },
+    "low blood sugar": {
+      "display": "low blood sugar",
+      "variants": [
+        "low blood sugar",
+        "sudden diabetes low",
+        "blood sugar low",
+        "sugar level low",
+        "glucose low"
+      ]
+    }
+  },
+  "lexicon": {
+    "negation": {
+      "cues": [
+        "no",
+        "not",
+        "without",
+        "never",
+        "none",
+        "denies",
+        "denied",
+        "don't have",
+        "dont have",
+        "do not have",
+        "doesn't have",
+        "does not have",
+        "haven't",
+        "havent",
+        "hasn't",
+        "hasnt",
+        "isn't",
+        "isnt",
+        "aren't",
+        "free of",
+        "negative for",
+        "nor",
+        "neither",
+        "no longer"
+      ],
+      "position": "before",
+      "window": 3,
+      "continuers": [
+        "or",
+        "nor",
+        "and no",
+        "or any"
+      ]
+    },
+    "clause_break": [
+      ",",
+      ";",
+      ".",
+      "?",
+      "!",
+      " but ",
+      " however ",
+      " although ",
+      " though ",
+      " except ",
+      " yet "
+    ],
+    "yes": [
+      "yes",
+      "yeah",
+      "yep",
+      "yup",
+      "sure",
+      "correct",
+      "right",
+      "true",
+      "i do",
+      "i have",
+      "there is",
+      "it is",
+      "it does",
+      "ok yes",
+      "affirmative",
+      "definitely",
+      "a little",
+      "a bit",
+      "sometimes",
+      "i did",
+      "i am",
+      "i was"
+    ],
+    "no": [
+      "no",
+      "nope",
+      "nah",
+      "not really",
+      "none",
+      "nothing",
+      "never",
+      "i don't",
+      "i do not",
+      "i dont",
+      "no i",
+      "negative",
+      "not at all",
+      "i haven't",
+      "i have not",
+      "i didn't",
+      "it is not",
+      "isn't",
+      "there is no"
+    ],
+    "skip": [
+      "skip",
+      "i don't know",
+      "i dont know",
+      "dont know",
+      "don't know",
+      "not sure",
+      "no idea",
+      "unsure",
+      "pass",
+      "i'm not sure",
+      "i am not sure",
+      "can't say",
+      "cannot say",
+      "not measured",
+      "didn't measure",
+      "did not measure",
+      "unknown",
+      "next"
+    ],
+    "finish": [
+      "give me the assessment",
+      "assessment now",
+      "just give me the assessment",
+      "that's all",
+      "that is all",
+      "no more questions",
+      "enough questions",
+      "stop asking",
+      "show result",
+      "show me the result",
+      "give result",
+      "result now",
+      "i'm done",
+      "i am done",
+      "finish",
+      "that's it",
+      "thats it"
+    ],
+    "severity": {
+      "severe": [
+        "severe",
+        "very severe",
+        "intense",
+        "unbearable",
+        "extreme",
+        "very bad",
+        "terrible",
+        "worst",
+        "excruciating",
+        "very painful",
+        "serious"
+      ],
+      "moderate": [
+        "moderate",
+        "medium",
+        "noticeable",
+        "uncomfortable",
+        "quite bad",
+        "fairly bad",
+        "so-so"
+      ],
+      "mild": [
+        "mild",
+        "slight",
+        "slightly",
+        "a little",
+        "minor",
+        "not too bad",
+        "not bad",
+        "light",
+        "small"
+      ]
+    },
+    "onset": {
+      "sudden": [
+        "sudden",
+        "suddenly",
+        "all of a sudden",
+        "out of nowhere",
+        "abruptly",
+        "came on fast",
+        "right away",
+        "immediately",
+        "instantly"
+      ],
+      "gradual": [
+        "gradual",
+        "gradually",
+        "slowly",
+        "over time",
+        "bit by bit",
+        "slowly getting worse"
+      ]
+    },
+    "numbers": {
+      "zero": 0,
+      "one": 1,
+      "a": 1,
+      "an": 1,
+      "two": 2,
+      "couple": 2,
+      "three": 3,
+      "few": 3,
+      "four": 4,
+      "five": 5,
+      "six": 6,
+      "seven": 7,
+      "eight": 8,
+      "nine": 9,
+      "ten": 10,
+      "eleven": 11,
+      "twelve": 12,
+      "fourteen": 14,
+      "fifteen": 15,
+      "twenty": 20,
+      "thirty": 30
+    },
+    "units": {
+      "hour": [
+        "hour",
+        "hours",
+        "hr",
+        "hrs"
+      ],
+      "day": [
+        "day",
+        "days"
+      ],
+      "week": [
+        "week",
+        "weeks"
+      ],
+      "month": [
+        "month",
+        "months"
+      ],
+      "year": [
+        "year",
+        "years",
+        "yr",
+        "yrs"
+      ]
+    },
+    "relative": {
+      "today": [
+        "since today",
+        "today",
+        "just now",
+        "a while ago",
+        "few minutes",
+        "this afternoon",
+        "this evening"
+      ],
+      "this_morning": [
+        "this morning",
+        "since morning",
+        "since this morning"
+      ],
+      "last_night": [
+        "last night",
+        "since last night",
+        "since night",
+        "overnight"
+      ],
+      "yesterday": [
+        "yesterday",
+        "since yesterday"
+      ],
+      "few_days": [
+        "a few days",
+        "few days",
+        "several days",
+        "couple of days",
+        "couple days"
+      ],
+      "long": [
+        "long time",
+        "for ages",
+        "chronic",
+        "for a long time",
+        "persistent",
+        "persisting",
+        "keeps coming back",
+        "on and off",
+        "again and again"
+      ]
+    },
+    "age": {
+      "markers": [
+        "years old",
+        "year old",
+        "yrs old",
+        "yr old",
+        "years of age",
+        "y/o",
+        "yo",
+        "age",
+        "aged",
+        "age is",
+        "i am",
+        "i'm",
+        "he is",
+        "she is",
+        "patient is",
+        "years",
+        "year"
+      ],
+      "months": [
+        "months old",
+        "month old",
+        "months of age"
+      ]
+    },
+    "sex": {
+      "female": [
+        "female",
+        "woman",
+        "girl",
+        "lady",
+        "she",
+        "her",
+        "mother",
+        "mom",
+        "wife",
+        "daughter",
+        "sister",
+        "grandmother",
+        "grandma",
+        "f"
+      ],
+      "male": [
+        "male",
+        "man",
+        "boy",
+        "he",
+        "his",
+        "him",
+        "father",
+        "dad",
+        "husband",
+        "son",
+        "brother",
+        "grandfather",
+        "grandpa",
+        "m"
+      ]
+    },
+    "pregnancy_words": [
+      "pregnant",
+      "pregnancy",
+      "expecting",
+      "with child"
+    ],
+    "third_person": [
+      "my mother",
+      "my father",
+      "my son",
+      "my daughter",
+      "my wife",
+      "my husband",
+      "my baby",
+      "my child",
+      "my grandmother",
+      "my grandfather",
+      "my brother",
+      "my sister",
+      "my friend",
+      "he is",
+      "she is",
+      "my mom",
+      "my dad"
+    ],
+    "conditions": {
+      "diabetes": [
+        "diabetes",
+        "diabetic",
+        "sugar patient",
+        "high sugar",
+        "blood sugar problem",
+        "type 2 diabetes",
+        "type 1 diabetes"
+      ],
+      "hypertension": [
+        "hypertension",
+        "high blood pressure",
+        "bp problem",
+        "blood pressure problem",
+        "high bp"
+      ],
+      "heart disease": [
+        "heart disease",
+        "heart problem",
+        "heart condition",
+        "cardiac",
+        "heart failure",
+        "had a heart attack",
+        "bypass",
+        "stent"
+      ],
+      "asthma": [
+        "asthma",
+        "asthmatic",
+        "inhaler"
+      ],
+      "lung disease": [
+        "copd",
+        "lung disease",
+        "tuberculosis",
+        "tb",
+        "bronchitis",
+        "emphysema"
+      ],
+      "kidney disease": [
+        "kidney disease",
+        "kidney problem",
+        "kidney failure",
+        "dialysis",
+        "ckd"
+      ],
+      "liver disease": [
+        "liver disease",
+        "liver problem",
+        "cirrhosis",
+        "hepatitis",
+        "jaundice"
+      ],
+      "cancer": [
+        "cancer",
+        "chemotherapy",
+        "chemo",
+        "tumour",
+        "tumor"
+      ],
+      "immunocompromised": [
+        "hiv",
+        "weak immunity",
+        "immunosuppressed",
+        "on steroids",
+        "transplant",
+        "low immunity"
+      ],
+      "epilepsy": [
+        "epilepsy",
+        "epileptic"
+      ],
+      "thyroid disease": [
+        "thyroid",
+        "hypothyroid",
+        "hyperthyroid"
+      ]
+    },
+    "none_words": [
+      "none",
+      "nothing",
+      "no conditions",
+      "no problems",
+      "healthy",
+      "i am healthy",
+      "nil",
+      "nope",
+      "no"
+    ],
+    "temperature": [
+      "temperature",
+      "temp",
+      "degrees",
+      "degree",
+      "fahrenheit",
+      "celsius",
+      "°f",
+      "°c",
+      "f",
+      "c"
+    ],
+    "medication_classes": {
+      "anticoagulant": [
+        "blood thinner"
+      ],
+      "immunosuppressant": [
+        "steroid"
+      ]
+    }
+  },
+  "ui": {
+    "app_title": "Nivaran AI",
+    "tagline": "Speak or type your symptoms in your own language",
+    "skip_to_content": "Skip to main content",
+    "greeting": "Hello. Tell me what symptoms you have, by voice or by typing. I will ask a few short questions, one at a time.",
+    "input_label": "Describe your symptoms",
+    "input_placeholder": "For example: I have had fever and headache for two days",
+    "send": "Send",
+    "mic_start": "Start speaking",
+    "mic_stop": "Stop recording",
+    "mic_recording": "Recording… {time}",
+    "mic_processing": "Understanding your voice…",
+    "mic_denied": "Microphone access was denied. You can type your answer instead.",
+    "mic_unsupported": "Voice recording is not supported in this browser. Please type instead.",
+    "tts_missing": "No voice is installed for this language on your device, so replies are shown as text only.",
+    "speak": "Read aloud",
+    "stop_speaking": "Stop reading",
+    "upload_title": "Medical documents (optional)",
+    "upload_hint": "Drag a lab report or prescription here, or choose a file. PDF or Word (DOC/DOCX), up to {max_mb} MB.",
+    "upload_choose": "Choose file",
+    "upload_camera": "Take photo",
+    "upload_uploading": "Uploading…",
+    "upload_extracting": "Reading document…",
+    "upload_done": "Done",
+    "upload_failed": "Failed",
+    "upload_remove": "Remove",
+    "findings_title": "What I found in your documents",
+    "findings_review": "Please check these items. Only the ones you keep ticked are used.",
+    "findings_use": "Use selected findings",
+    "findings_none": "Nothing useful could be read from this file.",
+    "findings_used": "Findings added to your assessment.",
+    "finding_normal": "normal",
+    "finding_high": "high",
+    "finding_low": "low",
+    "language_label": "Language",
+    "language_auto": "Auto-detect",
+    "language_detected": "Detected: {language}",
+    "language_change": "Change language",
+    "assess_now": "Give me the assessment now",
+    "skip": "Skip / I don't know",
+    "yes": "Yes",
+    "no": "No",
+    "dont_know": "I don't know",
+    "mild": "Mild",
+    "moderate": "Moderate",
+    "severe": "Severe",
+    "male": "Male",
+    "female": "Female",
+    "new_chat": "New consultation",
+    "history": "My consultations",
+    "history_empty": "No saved consultations yet.",
+    "delete": "Delete",
+    "delete_all": "Delete all my data",
+    "delete_confirm": "Delete this permanently?",
+    "delete_all_confirm": "Delete all your consultations, documents and history permanently?",
+    "deleted": "Deleted.",
+    "confirm_transcript_title": "Please check what I heard",
+    "confirm_transcript_help": "Correct any mistakes, then press Confirm.",
+    "confirm": "Confirm",
+    "thinking": "Thinking…",
+    "result_title": "Preliminary assessment",
+    "why_title": "Why this result",
+    "red_flags_title": "Warning signs found",
+    "next_steps_title": "What to do next",
+    "watch_title": "Get medical help quickly if",
+    "sources_title": "Guidance based on",
+    "print_summary": "Print or save as PDF",
+    "back": "Back",
+    "view": "View",
+    "summary_title": "Consultation summary for your doctor",
+    "date": "Date",
+    "text_size": "Text size",
+    "theme": "Theme",
+    "theme_light": "Light",
+    "theme_dark": "Dark",
+    "theme_auto": "Automatic",
+    "consent_title": "Before you start",
+    "consent_body": "This tool gives a preliminary risk assessment only. It is not a doctor and does not diagnose illness or prescribe medicine. In an emergency, call {number} immediately. Your messages and documents are stored encrypted for {days} days so you can see your history, and you can delete them at any time.",
+    "consent_accept": "I understand and agree",
+    "country_label": "Country",
+    "status_llm_fallback": "Smart assistant is offline; using built-in questions.",
+    "status_saved": "Saved securely.",
+    "send_failed": "Could not send. Please try again.",
+    "reply_label": "Assistant",
+    "you_label": "You",
+    "error_generic": "Something went wrong. Please try again.",
+    "error_network": "Cannot reach the server. Check your connection and try again.",
+    "error_rate_limit": "Too many requests. Please wait a moment and try again.",
+    "error_too_large": "That file or message is too large.",
+    "error_audio_short": "That recording was too short. Please speak a little longer.",
+    "error_audio_long": "That recording was too long. Please keep it under {max_seconds} seconds.",
+    "error_audio_failed": "I could not understand the audio. Please type your message or record again.",
+    "error_file_type": "This file type is not supported. Please upload PDF or Word (DOC/DOCX).",
+    "error_file_size": "This file is larger than {max_mb} MB.",
+    "error_file_failed": "I could not read {file}. I will continue with your symptoms only.",
+    "error_file_legacy": "This older Word format cannot be converted on this server. Please save it as PDF or DOCX and upload again.",
+    "error_session_missing": "This consultation was not found. Please start a new one.",
+    "error_text_empty": "Please type or say something first.",
+    "error_csrf": "Your session expired. Please reload the page.",
+    "error_not_found": "Page not found.",
+    "consent_alerts": "If my result is an emergency, send a short alert to the clinic or caregiver set up for this service. It never includes my symptoms or documents.",
+    "consent_location": "Use my approximate location for the nearest-hospital link and in any emergency alert.",
+    "edit": "Edit",
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "retry": "Try again",
+    "record_cancel": "Cancel recording",
+    "understood_title": "What I understood",
+    "progress": "Question {n} of {max}",
+    "voice_label": "Reading voice",
+    "text_larger": "Larger text",
+    "text_smaller": "Smaller text",
+    "drop_here": "Drop the file to upload it",
+    "use_finding": "Use",
+    "value_label": "Value",
+    "loading": "Loading…",
+    "auth_title_signin": "Sign in",
+    "auth_title_register": "Create your account",
+    "auth_intro": "Your consultations are saved privately to your account, so you can come back to them later.",
+    "auth_name": "Your name",
+    "auth_email": "Email",
+    "auth_password": "Password",
+    "auth_password_hint": "At least 8 characters.",
+    "auth_signin": "Sign in",
+    "auth_register": "Create account",
+    "auth_to_register": "New here? Create an account",
+    "auth_to_signin": "Already have an account? Sign in",
+    "auth_show": "Show password",
+    "auth_hide": "Hide password",
+    "auth_emergency": "In an emergency, call {number} now. You do not need to sign in.",
+    "auth_guest": "Continue without an account",
+    "auth_signout": "Sign out",
+    "auth_signed_in_as": "Signed in as {name}",
+    "auth_signed_out": "You are signed out.",
+    "delete_account_confirm": "Delete your account and all your consultations? This cannot be undone.",
+    "error_login_required": "Please sign in to continue.",
+    "error_invalid_credentials": "The email or password is not correct.",
+    "error_login_locked": "Too many attempts. Please wait a few minutes and try again.",
+    "error_email_taken": "An account with this email already exists. Please sign in.",
+    "error_invalid_email": "Please enter a valid email address.",
+    "error_weak_password": "Use at least 8 characters and avoid very common passwords.",
+    "error_name_required": "Please enter your name.",
+    "error_audio_unavailable": "Speech recognition is not working on the server. Your browser's speech recognition will be used instead: tap the microphone again, or type your message.",
+    "stt_notice": "Using your browser's speech recognition. Your browser's provider may process the audio.",
+    "stt_nothing": "I did not catch anything. Please speak again or type your message.",
+    "stt_unsupported": "Speech recognition is not available in this browser. Please type your message.",
+    "stt_network": "Your browser's speech recognition needs an internet connection. Please type your message.",
+    "error_audio_silent": "I could not hear any speech. Please check your microphone, speak a little closer, and try again.",
+    "stt_label": "Speech recognition",
+    "stt_auto": "Automatic",
+    "stt_server": "On the server",
+    "stt_browser": "In this browser",
+    "handsfree_label": "Hands-free voice conversation",
+    "handsfree_hint": "Tap the microphone once. I will listen after each question until your assessment is ready.",
+    "hands_listening": "Listening… speak your answer.",
+    "hands_speaking": "Speaking…",
+    "hands_thinking": "Thinking…",
+    "hands_done": "Voice conversation finished. Your assessment is below.",
+    "hands_idle": "I could not hear you, so I stopped listening. Tap the microphone to continue.",
+    "hands_paused": "Voice conversation paused. Tap the microphone to continue.",
+    "online_voice_label": "Use an online voice when this device has none",
+    "tts_online_notice": "This device has no {language} voice, so spoken replies use an online voice service. Only the app's own questions and advice are sent, never your name, email or documents.",
+    "tts_tap": "Your browser blocked automatic sound. Tap “Read aloud” to hear this reply.",
+    "lang_pick_speak": "Choose the language you will speak",
+    "mic_pause": "Pause voice conversation"
+  },
+  "templates": {
+    "disclaimer": "This is a preliminary assessment, not a medical diagnosis. It does not replace a doctor. If you feel worse or are worried, see a doctor.",
+    "disclaimer_short": "Preliminary assessment only. Not a medical diagnosis. See a doctor if worried.",
+    "emergency_title": "Emergency warning",
+    "emergency_body": "Your symptoms may be serious. Call {number} now or go to the nearest hospital emergency department immediately. Do not travel alone or drive yourself.",
+    "emergency_body_mental": "You are not alone and help is available. Please call {number} now, or call the mental health helpline {helpline}. If you can, tell someone near you right away.",
+    "emergency_followup": "While you arrange help, I can ask a few more questions for the doctor's summary. You can stop at any time.",
+    "call_button": "Call {number}",
+    "hospital_link": "Find nearest hospital",
+    "level": {
+      "Low": "Low risk",
+      "Medium": "Medium risk",
+      "High": "High risk",
+      "Insufficient Information": "More information needed"
+    },
+    "next": {
+      "Low": "You can usually manage this at home. Follow the home care tips and watch for the warning signs below.",
+      "Medium": "Please see a doctor within 24 to 48 hours. Go sooner if you get worse.",
+      "High": "Go to the nearest hospital emergency department now, or call {number}.",
+      "Insufficient Information": "I do not have enough information yet. Please tell me your symptoms."
+    },
+    "doctor_hint": "A {doctor} is a good first choice.",
+    "doctor": {
+      "general": "general physician",
+      "pediatrician": "children's doctor (paediatrician)",
+      "obstetrician": "women's health doctor (obstetrician)",
+      "emergency": "emergency doctor"
+    },
+    "home_care_title": "Home care",
+    "summary_intro": "You told me about: {symptoms}.",
+    "summary_none": "No clear symptoms were reported.",
+    "confidence": {
+      "low": "Confidence: low (some information is missing)",
+      "medium": "Confidence: medium",
+      "high": "Confidence: high"
+    },
+    "would_change_intro": "This result could change if you tell me about:",
+    "missing": {
+      "age": "the patient's age",
+      "duration": "how long it has lasted",
+      "severity": "how severe it is",
+      "conditions": "long-term conditions",
+      "pregnancy": "pregnancy",
+      "symptoms": "your main symptoms"
+    },
+    "clarify_no_symptom": "I could not find a symptom in that. Please describe what you feel, for example fever, cough, pain or vomiting.",
+    "transcript_low": "I am not sure I heard you correctly. Please check the text below and correct it.",
+    "language_switched": "I will continue in {language}.",
+    "unknown_value": "not known",
+    "age_group": {
+      "infant": "baby (under 1 year)",
+      "child": "child",
+      "adult": "adult",
+      "elderly": "older adult (65+)"
+    },
+    "severity": {
+      "mild": "mild",
+      "moderate": "moderate",
+      "severe": "severe",
+      "unknown": "not stated"
+    },
+    "document_used": "Your confirmed document findings were used in this assessment.",
+    "assistant_offline_note": "Note: some answers use built-in guidance because the smart assistant is not available.",
+    "no_diagnosis": "This is not a diagnosis.",
+    "duration_fmt": {
+      "hour": "{n} hours",
+      "day": "{n} days",
+      "week": "{n} weeks",
+      "month": "{n} months",
+      "year": "{n} years"
+    },
+    "duration_fmt1": {
+      "hour": "1 hour",
+      "day": "1 day",
+      "week": "1 week",
+      "month": "1 month",
+      "year": "1 year"
+    },
+    "med_class": {
+      "anticoagulant": "blood thinners",
+      "antiplatelet": "antiplatelet medicines such as aspirin",
+      "immunosuppressant": "steroids or medicines that lower immunity"
+    },
+    "context": {
+      "mosquito": "recent mosquito bites or travel to a mosquito-prone area",
+      "head_injury": "a recent head injury",
+      "no_fluids": "not being able to keep fluids down",
+      "spreading_rash": "a rash that is spreading",
+      "injury": "a recent injury",
+      "weight_loss": "unexplained weight loss"
+    },
+    "clarify_answer": "Sorry, I did not understand that. Please answer the question, or choose “{skip}”.",
+    "steps": {
+      "High": [
+        "Call {number} now and ask for an ambulance.",
+        "Go to the nearest hospital emergency department. Do not drive yourself.",
+        "Tell someone near you and do not stay alone.",
+        "Take your medicine list and any medical reports with you."
+      ],
+      "Medium": [
+        "See a doctor ({doctor}) within 24 to 48 hours.",
+        "Follow the home care tips below.",
+        "Write down your symptoms, your temperature and when it started.",
+        "Go to the hospital sooner if any warning sign below appears."
+      ],
+      "Low": [
+        "Rest and follow the home care tips below.",
+        "Watch how you feel over the next 2 days.",
+        "See a doctor if you do not improve or if any warning sign below appears."
+      ],
+      "Insufficient Information": [
+        "Tell me your main symptom, for example fever, cough or pain."
+      ]
+    },
+    "call_ambulance": "Ambulance: {number}",
+    "call_helpline": "Helpline: {number}",
+    "explanation_title": "In simple words",
+    "country_other": "Other country",
+    "fact_labels": {
+      "duration": "Duration",
+      "severity": "Severity",
+      "age": "Age",
+      "sex": "Sex",
+      "pregnant": "Pregnancy",
+      "conditions": "Long-term conditions",
+      "medications": "Medicines",
+      "allergies": "Allergies",
+      "temperature": "Highest temperature"
+    },
+    "doc_errors": {
+      "unsupported_type": "This file type is not supported. Please upload a PDF or Word (DOC/DOCX) file.",
+      "too_large": "This file is too large. Please upload a file under {max_mb} MB.",
+      "empty": "This file is empty.",
+      "type_mismatch": "The file does not match its file type, so it was not opened. Please upload the original document.",
+      "unsafe": "This file could not be opened safely (for example it contains macros or is unusually large), so it was rejected.",
+      "unreadable": "This file could not be read. It may be damaged or password-protected.",
+      "no_text": "No readable text was found. Try a clearer, well-lit photo or a text-based file.",
+      "converter_missing": "Older Word files cannot be read on this device right now. Please save the file as DOCX or PDF and upload it again.",
+      "ocr_unavailable": "Reading text from pictures is not available right now. Please upload a text-based PDF or Word file."
+    },
+    "doc_warnings": {
+      "injection_suspected": "This document contains text that looks like instructions to the assistant. That text was ignored.",
+      "low_ocr_confidence": "The picture was hard to read. Please check every value below carefully.",
+      "nothing_recognised": "No known test results or health details were recognised in this document.",
+      "ocr_langs_missing": "Some language packs for reading pictures are not installed, so text in those languages may be missed.",
+      "pages_truncated": "Only the first pages were read."
+    }
+  },
+  "reasons": {
+    "red_flag": "Warning sign present: {items}.",
+    "symptoms": "Symptoms you reported: {items}.",
+    "severity": "You described the symptoms as {value}.",
+    "duration": "The symptoms have lasted {value}.",
+    "onset_sudden": "The symptoms started suddenly.",
+    "age_group": "Age group ({value}) needs extra caution.",
+    "pregnancy": "Pregnancy means extra caution is advised.",
+    "condition": "A long-term condition ({items}) can make this more serious.",
+    "combo": "{items} together raise the level of concern.",
+    "lab_abnormal": "Your report shows results outside the usual range: {items}.",
+    "llm_escalation": "A second review suggested a higher level, so the higher level is shown.",
+    "uncertainty": "Some information is missing, so a more cautious level was chosen.",
+    "medication": "Medicines you take ({items}) can make some symptoms more serious.",
+    "context": "Also noted: {items}."
+  },
+  "kb": {
+    "rest": "Rest and avoid heavy work.",
+    "fluids": "Drink plenty of clean, safe water. Oral rehydration solution (ORS) is useful if you are losing fluids.",
+    "light_food": "Eat light, simple food in small amounts.",
+    "fever_monitor": "Check your temperature every few hours and note it down.",
+    "light_clothing": "Wear light clothing and keep the room comfortably cool.",
+    "warm_drinks": "Warm drinks may soothe a sore throat or cough.",
+    "gargle": "Gargling with warm salt water may ease a sore throat.",
+    "ors": "Take small, frequent sips of ORS if you have vomiting or loose stools.",
+    "avoid_smoke": "Avoid smoke, dust and strong smells.",
+    "dark_room": "Rest in a quiet, dim room and drink water.",
+    "keep_moving": "Stay gently active and avoid long bed rest for back or joint pain.",
+    "skin_care": "Keep the area clean and dry and try not to scratch.",
+    "hygiene": "Wash your hands often with soap and water.",
+    "no_self_medicate": "Do not start antibiotics or other prescription medicines without a doctor's advice.",
+    "warn_general": "you become much worse, very sleepy or confused, or cannot drink fluids.",
+    "warn_breathing": "breathing becomes difficult, your lips turn blue, or you get chest pain.",
+    "warn_fever": "fever comes with a stiff neck, pain from bright light, or a rash that does not fade when pressed.",
+    "warn_dehydration": "you pass very little urine, have a very dry mouth, or feel faint.",
+    "warn_blood": "you see blood in vomit, stool, urine or cough.",
+    "warn_headache": "the headache is sudden and the worst you have had, or comes with weakness, vision change or confusion.",
+    "warn_abdomen": "the stomach pain is severe or constant, or your belly becomes hard.",
+    "warn_infant_fever": "a baby under 3 months has any fever. This needs urgent medical care.",
+    "see_fever": "See a doctor if fever lasts more than 3 days or keeps coming back.",
+    "see_cough": "See a doctor if a cough lasts 3 weeks or more.",
+    "see_throat": "See a doctor if a sore throat has not improved after a week.",
+    "see_diarrhea": "See a doctor if loose stools last more than a few days or you cannot keep fluids down.",
+    "warn_dengue": "you have a fever and then belly pain, repeated vomiting, bleeding from the nose or gums, or blood in vomit or stool. Watch closely even after the fever goes down.",
+    "tooth_care": "Keep the area clean with gentle brushing. Avoid very hot, cold or sweet foods if they trigger pain; arrange a dental assessment.",
+    "nose_care": "Avoid picking or inserting anything into the nose. If there was an injury, avoid pressing or trying to straighten the nose.",
+    "shoulder_care": "Avoid heavy lifting and movements that worsen the pain. Keep the shoulder gently moving within a comfortable range if there was no serious injury.",
+    "hand_care": "Rest the hand from activities that worsen pain. Remove rings if swelling starts and it is easy to do so.",
+    "leg_care": "Avoid prolonged immobility; use gentle movement only if comfortable. New one-sided swelling, warmth or redness needs prompt medical assessment.",
+    "neck_care": "Avoid sudden twisting and heavy lifting. Keep the neck in a comfortable neutral position; do not force stretches after an injury.",
+    "ear_care": "Keep the ear dry. Do not insert cotton buds, fingers, oil or drops unless advised by a clinician.",
+    "eye_care": "Do not rub or press the eye. Remove contact lenses if easy to do so and avoid using unprescribed eye drops.",
+    "itching_care": "Avoid scratching. Use a cool, damp cloth and avoid any recently introduced product that seems to irritate the skin.",
+    "bp_care": "Sit quietly and repeat the measurement using the correct cuff position after a few minutes. Record the readings and follow your clinician's existing plan; do not change medicines yourself.",
+    "glucose_care": "Recheck the reading as instructed by your care plan, with clean, dry hands. Follow your clinician-provided plan for high or low readings; do not guess a treatment dose.",
+    "see_tooth": "Arrange a dental assessment, especially if pain persists or affects eating or sleep.",
+    "see_nose": "Seek medical assessment if pain persists, follows an injury, or is accompanied by bleeding or swelling.",
+    "see_joint": "Seek medical assessment if pain persists, limits movement, or follows a significant injury.",
+    "see_ear": "Seek medical assessment for persistent pain, discharge or hearing changes.",
+    "see_eye": "Eye pain needs prompt assessment if it is severe, persistent or associated with any vision change.",
+    "see_skin": "Seek medical advice if itching spreads, persists, becomes painful, or is associated with swelling.",
+    "see_bp": "Discuss repeated unusually high or low readings with a healthcare professional; urgent symptoms need emergency care.",
+    "see_glucose": "Discuss repeated high or low glucose readings with your diabetes care team; severe symptoms need urgent care.",
+    "back_care": "Avoid heavy lifting and movements that sharply worsen pain. Change position regularly and use gentle activity only as comfortable; do not force stretching after an injury.",
+    "see_back": "Seek medical assessment if back pain persists, follows an injury, or occurs with new weakness, numbness or bladder/bowel changes."
+  },
+  "questions": {
+    "core.symptoms": "What symptoms are you having? Please describe them in your own words.",
+    "core.duration": "How long have you had these symptoms? For example: 2 days.",
+    "core.severity": "How severe is it: mild, moderate or severe?",
+    "core.age": "How old is the patient, in years?",
+    "core.sex": "Is the patient male or female?",
+    "core.pregnancy": "Is the patient pregnant, or could she be pregnant?",
+    "core.conditions": "Do you have any long-term conditions, such as diabetes, high blood pressure, or heart, kidney or lung disease?",
+    "core.medications": "Are you taking any regular medicines? If yes, which ones?",
+    "core.allergies": "Do you have any known allergies, for example to medicines?",
+    "fever.neck": "Do you have a stiff neck, or does bright light hurt your eyes?",
+    "fever.max_temp": "What is the highest temperature you measured? Say \"not measured\" if you do not know.",
+    "fever.rash": "Have you noticed any new skin rash?",
+    "fever.chills": "Do you have chills or shivering?",
+    "fever.exposure": "Have you had mosquito bites recently, or travelled to an area with dengue or malaria?",
+    "chest.breathless": "Are you short of breath with the chest pain?",
+    "chest.radiation": "Does the pain spread to your arm, jaw, neck or back?",
+    "chest.sweating": "Are you sweating, or feeling sick, with the chest pain?",
+    "chest.exertion": "Does the pain come on when you walk or exert yourself, and ease with rest?",
+    "chest.duration": "How long has the chest pain lasted?",
+    "abd.blood": "Is there blood in your stool or vomit, or is your stool black?",
+    "abd.location": "Where is the stomach pain: upper, lower, left, right or all over?",
+    "abd.vomiting": "Have you been vomiting?",
+    "abd.last_meal": "When did you last eat, and did the pain start after eating?",
+    "head.sudden": "Did the headache start suddenly, and is it the worst headache you have ever had?",
+    "head.neck": "Do you have a stiff neck with the headache?",
+    "head.vision": "Do you have any change in vision, such as blurring or double vision?",
+    "head.trauma": "Did you hit your head or have a fall recently?",
+    "cough.blood": "Are you coughing up blood?",
+    "cough.breath": "Are you finding it hard to breathe?",
+    "cough.wheeze": "Do you hear wheezing or whistling when you breathe?",
+    "cough.fever": "Do you also have fever?",
+    "breath.lips": "Are your lips or face turning blue?",
+    "breath.rest": "Are you short of breath even while resting?",
+    "breath.chest": "Do you also have chest pain?",
+    "gi.blood_vomit": "Is there blood in your vomit?",
+    "gi.blood_stool": "Is there blood in your stool, or is it black?",
+    "gi.fluids": "Are you able to keep fluids down?",
+    "gi.urine": "Are you passing less urine than usual?",
+    "gi.count": "How many times has this happened in the last day?",
+    "diz.faint": "Did you faint or lose consciousness, even for a moment?",
+    "diz.weakness": "Do you have weakness on one side, a drooping face, or trouble speaking?",
+    "diz.spin": "Does the room seem to spin around you?",
+    "rash.allergy": "Is there swelling of the lips, face or tongue, or trouble breathing?",
+    "rash.spread": "Is the rash spreading quickly?",
+    "rash.itch": "Is the rash itchy or painful?",
+    "urine.fever": "Do you also have fever?",
+    "urine.back": "Do you also have pain in your back or sides?",
+    "pain.weak": "Do you have numbness or weakness in your legs, or trouble controlling urine or stool?",
+    "pain.injury": "Did the pain start after an injury or a fall?",
+    "pain.fever": "Do you also have fever?",
+    "fatigue.fever": "Do you also have fever?",
+    "fatigue.weightloss": "Have you lost weight without trying?",
+    "tooth.swelling": "Do you have swelling in your gums, cheek or face, or a fever?",
+    "tooth.biting": "Does the tooth hurt when you bite or chew?",
+    "nose.injury": "Did the nose pain start after an injury or a blow to the nose?",
+    "nose.bleeding": "Do you have nosebleeding, marked swelling or unusual discharge?",
+    "shoulder.injury": "Did the shoulder pain begin after a fall, injury or heavy lifting?",
+    "shoulder.movement": "Can you move the shoulder and arm normally, or is movement very limited?",
+    "hand.injury": "Was there a recent injury, cut or burn to the hand?",
+    "hand.sensation": "Do you have new numbness, tingling, weakness or colour change in the hand?",
+    "leg.swelling": "Is one leg newly swollen, warm or red compared with the other?",
+    "leg.walking": "Can you stand and walk, or is the pain preventing you from doing so?",
+    "neck.injury": "Did the neck pain start after an accident, fall or injury?",
+    "neck.neuro": "Do you have new arm or leg weakness, numbness, or difficulty walking?",
+    "ear.discharge": "Is there fluid, pus or blood coming from the ear?",
+    "ear.hearing": "Have you noticed a sudden change in hearing, dizziness or swelling around the ear?",
+    "eye.vision": "Has your vision become blurred, reduced or suddenly changed?",
+    "eye.injury": "Was there an eye injury, chemical splash, or strong sensitivity to light?",
+    "bp.reading": "What blood pressure reading did you measure (for example, 150/95), and when?",
+    "bp.symptoms": "Do you also have severe headache, chest pain, breathlessness, fainting or new weakness?",
+    "glucose.reading": "What blood glucose reading did you measure, what unit is shown, and when?",
+    "glucose.symptoms": "Do you have confusion, fainting, severe drowsiness, vomiting or difficulty staying awake?",
+    "back.injury": "Did the back pain begin after a fall, accident or lifting something heavy?",
+    "back.neuro": "Do you have new leg weakness, numbness around the groin, or difficulty controlling your bladder or bowel?",
+    "throat.swallow": "Are you unable to swallow liquids or saliva, or is it difficult to breathe?",
+    "throat.voice": "Have you had a new hoarse or muffled voice, or difficulty opening your mouth?",
+    "itching.trigger": "Did the itching start after a new food, medicine, soap, detergent or skin product?",
+    "itching.swelling": "Do you have swelling of the lips, tongue or face, or any breathing difficulty?"
+  }
+}

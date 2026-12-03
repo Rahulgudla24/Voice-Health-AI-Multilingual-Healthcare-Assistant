@@ -1,0 +1,731 @@
+{
+  "_doc": "Deterministic risk rules. Edit this file, not code. Levels: Low < medium threshold <= Medium < high threshold <= High. 'emergency' red flags force High; 'urgent' flags force at least Medium. Weights are screening heuristics for a prototype, NOT a validated clinical score.",
+  "version": 2,
+  "thresholds": {
+    "medium": 4.0,
+    "high": 9.0
+  },
+  "severity_multiplier": {
+    "mild": 1.0,
+    "moderate": 1.5,
+    "severe": 2.5,
+    "unknown": 1.2
+  },
+  "unknown_symptom_weight": 1.0,
+  "symptom_weights": {
+    "fever": 2,
+    "high fever": 3,
+    "chills": 1,
+    "headache": 1,
+    "sudden severe headache": 4,
+    "fatigue": 1,
+    "body ache": 1,
+    "loss of appetite": 1,
+    "sweating": 1,
+    "dizziness": 2,
+    "cough": 1,
+    "coughing blood": 4,
+    "cold": 1,
+    "sore throat": 1,
+    "wheezing": 3,
+    "difficulty breathing": 4,
+    "chest pain": 4,
+    "palpitations": 3,
+    "heart attack": 4,
+    "vomiting": 2,
+    "vomiting blood": 4,
+    "nausea": 1,
+    "diarrhea": 2,
+    "blood in stool": 4,
+    "abdominal pain": 2,
+    "burning urination": 2,
+    "blood in urine": 3,
+    "rash": 1,
+    "swelling": 1,
+    "joint pain": 1,
+    "back pain": 1,
+    "severe bleeding": 4,
+    "loss of consciousness": 4,
+    "seizure": 4,
+    "confusion": 4,
+    "slurred speech": 4,
+    "sudden weakness": 4,
+    "stiff neck": 4,
+    "stroke symptoms": 4,
+    "vision change": 3,
+    "blue lips": 4,
+    "severe allergic reaction": 4,
+    "suicidal thoughts": 4,
+    "dehydration": 1,
+    "tooth pain": 1,
+    "nose pain": 1,
+    "shoulder pain": 1,
+    "hand pain": 1,
+    "leg pain": 1,
+    "neck pain": 1,
+    "ear pain": 1,
+    "eye pain": 1,
+    "itching": 1,
+    "high blood pressure": 2,
+    "low blood pressure": 2,
+    "high blood sugar": 2,
+    "low blood sugar": 2
+  },
+  "red_flags": [
+    {
+      "id": "cardiac",
+      "any": [
+        "heart attack",
+        "chest pain"
+      ],
+      "tier": "emergency",
+      "followup": true
+    },
+    {
+      "id": "breathing",
+      "any": [
+        "difficulty breathing",
+        "blue lips"
+      ],
+      "tier": "emergency",
+      "followup": true
+    },
+    {
+      "id": "bleeding",
+      "any": [
+        "severe bleeding",
+        "vomiting blood",
+        "coughing blood"
+      ],
+      "tier": "emergency",
+      "followup": true
+    },
+    {
+      "id": "consciousness",
+      "any": [
+        "loss of consciousness",
+        "seizure",
+        "confusion"
+      ],
+      "tier": "emergency",
+      "followup": false
+    },
+    {
+      "id": "stroke",
+      "any": [
+        "stroke symptoms",
+        "slurred speech",
+        "sudden weakness"
+      ],
+      "tier": "emergency",
+      "followup": false
+    },
+    {
+      "id": "allergy",
+      "any": [
+        "severe allergic reaction"
+      ],
+      "tier": "emergency",
+      "followup": false
+    },
+    {
+      "id": "meningism",
+      "any": [
+        "stiff neck"
+      ],
+      "tier": "emergency",
+      "followup": true
+    },
+    {
+      "id": "thunderclap",
+      "any": [
+        "sudden severe headache"
+      ],
+      "tier": "emergency",
+      "followup": true
+    },
+    {
+      "id": "mental",
+      "any": [
+        "suicidal thoughts"
+      ],
+      "tier": "emergency",
+      "category": "mental",
+      "followup": false
+    },
+    {
+      "id": "infant_fever",
+      "any": [
+        "fever",
+        "high fever"
+      ],
+      "tier": "emergency",
+      "age_max": 0.25,
+      "followup": false
+    },
+    {
+      "id": "pregnancy_bleeding",
+      "any": [
+        "severe bleeding"
+      ],
+      "tier": "emergency",
+      "pregnant": true,
+      "followup": false
+    },
+    {
+      "id": "pregnancy_abdomen",
+      "any": [
+        "abdominal pain"
+      ],
+      "all_severity": [
+        "severe"
+      ],
+      "tier": "emergency",
+      "pregnant": true,
+      "followup": true
+    },
+    {
+      "id": "pregnancy_headache_vision",
+      "all": [
+        "headache",
+        "vision change"
+      ],
+      "tier": "emergency",
+      "pregnant": true,
+      "followup": true
+    },
+    {
+      "id": "melena",
+      "any": [
+        "blood in stool"
+      ],
+      "tier": "urgent",
+      "followup": true
+    },
+    {
+      "id": "hematuria",
+      "any": [
+        "blood in urine"
+      ],
+      "tier": "urgent",
+      "followup": true
+    },
+    {
+      "id": "vision",
+      "any": [
+        "vision change"
+      ],
+      "tier": "urgent",
+      "followup": true
+    },
+    {
+      "id": "dehydration",
+      "any": [
+        "dehydration"
+      ],
+      "tier": "urgent",
+      "followup": true
+    },
+    {
+      "id": "wheeze",
+      "any": [
+        "wheezing"
+      ],
+      "tier": "urgent",
+      "followup": true
+    }
+  ],
+  "combos": [
+    {
+      "id": "fever_rash",
+      "all": [
+        "fever",
+        "rash"
+      ],
+      "points": 3
+    },
+    {
+      "id": "fever_gi_loss",
+      "all": [
+        "fever",
+        "vomiting",
+        "diarrhea"
+      ],
+      "points": 2
+    },
+    {
+      "id": "vomiting_diarrhea",
+      "all": [
+        "vomiting",
+        "diarrhea"
+      ],
+      "points": 1
+    },
+    {
+      "id": "abdomen_vomiting",
+      "all": [
+        "abdominal pain",
+        "vomiting"
+      ],
+      "points": 1
+    },
+    {
+      "id": "headache_vomiting_sudden",
+      "all": [
+        "headache",
+        "vomiting"
+      ],
+      "onset": "sudden",
+      "points": 3
+    },
+    {
+      "id": "headache_fever",
+      "all": [
+        "headache",
+        "fever"
+      ],
+      "points": 1
+    },
+    {
+      "id": "uti_systemic",
+      "all": [
+        "burning urination",
+        "fever"
+      ],
+      "points": 3
+    },
+    {
+      "id": "uti_flank",
+      "all": [
+        "burning urination",
+        "back pain"
+      ],
+      "points": 2
+    },
+    {
+      "id": "cough_fever_breath",
+      "all": [
+        "cough",
+        "fever",
+        "wheezing"
+      ],
+      "points": 2
+    },
+    {
+      "id": "dizzy_palpitations",
+      "all": [
+        "dizziness",
+        "palpitations"
+      ],
+      "points": 3,
+      "floor": "Medium"
+    },
+    {
+      "id": "fever_prolonged",
+      "all": [
+        "fever"
+      ],
+      "min_hours": 72,
+      "points": 1
+    },
+    {
+      "id": "cough_prolonged",
+      "all": [
+        "cough"
+      ],
+      "min_hours": 504,
+      "points": 3,
+      "floor": "Medium"
+    },
+    {
+      "id": "diarrhea_prolonged",
+      "all": [
+        "diarrhea"
+      ],
+      "min_hours": 168,
+      "points": 2
+    },
+    {
+      "id": "sore_throat_prolonged",
+      "all": [
+        "sore throat"
+      ],
+      "min_hours": 168,
+      "points": 1
+    }
+  ],
+  "age": {
+    "groups": [
+      {
+        "id": "infant",
+        "max": 1.0
+      },
+      {
+        "id": "child",
+        "max": 18.0
+      },
+      {
+        "id": "adult",
+        "max": 65.0
+      },
+      {
+        "id": "elderly",
+        "max": 200.0
+      }
+    ],
+    "points": {
+      "infant": 3,
+      "child": 1,
+      "adult": 0,
+      "elderly": 2
+    },
+    "child_under_5_extra": 1
+  },
+  "pregnancy_points": 2,
+  "condition_points": {
+    "diabetes": 1.5,
+    "hypertension": 0.5,
+    "heart disease": 2,
+    "asthma": 1,
+    "lung disease": 1.5,
+    "kidney disease": 1.5,
+    "liver disease": 1.5,
+    "cancer": 2,
+    "immunocompromised": 2,
+    "epilepsy": 1,
+    "thyroid disease": 0.5
+  },
+  "condition_cap": 4,
+  "duration_points": [
+    {
+      "min_hours": 72,
+      "points": 1
+    },
+    {
+      "min_hours": 168,
+      "points": 2
+    },
+    {
+      "min_hours": 504,
+      "points": 3
+    }
+  ],
+  "onset_points": {
+    "sudden": 1
+  },
+  "temperature_points": [
+    {
+      "min_c": 38.0,
+      "points": 1
+    },
+    {
+      "min_c": 39.0,
+      "points": 2
+    },
+    {
+      "min_c": 40.0,
+      "points": 4,
+      "floor": "Medium"
+    }
+  ],
+  "labs": {
+    "abnormal_points": 1,
+    "abnormal_cap": 4,
+    "critical_points": 3,
+    "critical_cap": 6,
+    "critical_floor": "Medium",
+    "emergency": [
+      {
+        "lab": "spo2",
+        "flags": [
+          "critical_low"
+        ]
+      },
+      {
+        "lab": "potassium",
+        "flags": [
+          "critical_low",
+          "critical_high"
+        ]
+      },
+      {
+        "lab": "sodium",
+        "flags": [
+          "critical_low",
+          "critical_high"
+        ]
+      }
+    ],
+    "combos": [
+      {
+        "lab": "hemoglobin",
+        "flags": [
+          "low",
+          "critical_low"
+        ],
+        "any_symptom": [
+          "dizziness",
+          "fatigue",
+          "difficulty breathing",
+          "palpitations",
+          "chest pain"
+        ],
+        "points": 2
+      },
+      {
+        "lab": "glucose",
+        "flags": [
+          "high",
+          "critical_high"
+        ],
+        "any_symptom": [
+          "vomiting",
+          "abdominal pain",
+          "fatigue",
+          "dehydration",
+          "confusion",
+          "nausea"
+        ],
+        "points": 3,
+        "floor": "Medium"
+      },
+      {
+        "lab": "wbc",
+        "flags": [
+          "high",
+          "critical_high"
+        ],
+        "any_symptom": [
+          "fever",
+          "high fever",
+          "cough"
+        ],
+        "points": 2
+      },
+      {
+        "lab": "platelets",
+        "flags": [
+          "low",
+          "critical_low"
+        ],
+        "any_symptom": [
+          "fever",
+          "high fever",
+          "rash",
+          "body ache"
+        ],
+        "points": 3,
+        "floor": "Medium"
+      },
+      {
+        "lab": "creatinine",
+        "flags": [
+          "high",
+          "critical_high"
+        ],
+        "any_symptom": [
+          "swelling",
+          "burning urination",
+          "blood in urine",
+          "vomiting"
+        ],
+        "points": 2
+      },
+      {
+        "lab": "crp",
+        "flags": [
+          "high",
+          "critical_high"
+        ],
+        "any_symptom": [
+          "fever",
+          "high fever",
+          "abdominal pain",
+          "cough"
+        ],
+        "points": 1
+      }
+    ]
+  },
+  "doctor": {
+    "emergency_flags": [
+      "emergency"
+    ],
+    "pediatrician_max_age": 12,
+    "obstetrician_if_pregnant": true
+  },
+  "second_opinion": {
+    "enabled_when_level_below": "High"
+  },
+  "confidence": {
+    "fields": [
+      "symptoms",
+      "duration",
+      "severity",
+      "age",
+      "conditions"
+    ],
+    "high": 0.8,
+    "medium": 0.5,
+    "uncertain_escalation_margin": 0.5
+  },
+  "counterfactuals": {
+    "age": {
+      "worst": 72,
+      "best": 30
+    },
+    "duration": {
+      "worst": 120,
+      "best": 6
+    },
+    "severity": {
+      "worst": "severe",
+      "best": "mild"
+    },
+    "conditions": {
+      "worst": [
+        "diabetes",
+        "heart disease"
+      ],
+      "best": []
+    },
+    "pregnancy": {
+      "worst": true,
+      "best": false
+    }
+  },
+  "medication_classes": {
+    "_doc": "Medicine classes that make some symptoms more important. Matched against Latin generic/brand names and the per-language lexicon.medication_classes phrases. Points only apply when a listed symptom is present.",
+    "anticoagulant": {
+      "names": [
+        "warfarin",
+        "acenocoumarol",
+        "apixaban",
+        "rivaroxaban",
+        "dabigatran",
+        "heparin",
+        "enoxaparin",
+        "blood thinner",
+        "blood thinners",
+        "anticoagulant",
+        "anticoagulants"
+      ],
+      "with_any": [
+        "severe bleeding",
+        "blood in stool",
+        "blood in urine",
+        "headache",
+        "sudden severe headache",
+        "dizziness",
+        "abdominal pain",
+        "vomiting blood"
+      ],
+      "points": 2,
+      "floor": "Medium"
+    },
+    "antiplatelet": {
+      "names": [
+        "aspirin",
+        "clopidogrel",
+        "ecosprin",
+        "antiplatelet"
+      ],
+      "with_any": [
+        "severe bleeding",
+        "blood in stool",
+        "blood in urine",
+        "vomiting blood"
+      ],
+      "points": 1,
+      "floor": "Low"
+    },
+    "immunosuppressant": {
+      "names": [
+        "methotrexate",
+        "azathioprine",
+        "tacrolimus",
+        "cyclosporine",
+        "prednisolone",
+        "prednisone",
+        "dexamethasone",
+        "steroid",
+        "steroids",
+        "chemotherapy",
+        "immunosuppressant",
+        "immunosuppressants"
+      ],
+      "with_any": [
+        "fever",
+        "high fever",
+        "cough",
+        "burning urination",
+        "rash",
+        "chills",
+        "sore throat"
+      ],
+      "points": 2,
+      "floor": "Medium"
+    }
+  },
+  "slot_modifiers": [
+    {
+      "_doc": "Answers to follow-up questions that change how symptoms are read. slot/value must match the question bank; applied only when one of requires_any is present."
+    },
+    {
+      "slot": "fever.mosquito_exposure",
+      "value": true,
+      "requires_any": [
+        "fever",
+        "high fever",
+        "chills"
+      ],
+      "points": 1.5,
+      "key": "mosquito"
+    },
+    {
+      "slot": "head.trauma",
+      "value": true,
+      "requires_any": [
+        "headache",
+        "sudden severe headache",
+        "dizziness"
+      ],
+      "points": 2,
+      "floor": "Medium",
+      "key": "head_injury"
+    },
+    {
+      "slot": "rash.spreading",
+      "value": true,
+      "requires_any": [
+        "rash"
+      ],
+      "points": 1.5,
+      "floor": "Medium",
+      "key": "spreading_rash"
+    },
+    {
+      "slot": "pain.injury",
+      "value": true,
+      "requires_any": [
+        "back pain",
+        "joint pain",
+        "body ache"
+      ],
+      "points": 1,
+      "key": "injury"
+    },
+    {
+      "slot": "fatigue.weight_loss",
+      "value": true,
+      "requires_any": [
+        "fatigue",
+        "loss of appetite",
+        "sweating"
+      ],
+      "points": 2,
+      "floor": "Medium",
+      "key": "weight_loss"
+    }
+  ]
+}

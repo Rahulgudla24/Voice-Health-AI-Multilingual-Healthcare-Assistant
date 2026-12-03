@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% macro icon(name) %}<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-{{ name }}"/></svg>{% endmacro %}
+{% block title %}{{ ui.history }} – {{ ui.app_title }}{% endblock %}
+{% block body %}
+<header class="top"><div class="top__row">
+  <h1 class="brand"><img class="brand__mark" src="{{ url_for('static', filename='img/icon.svg') }}" alt="" width="28" height="28"><span data-i18n="history">{{ ui.history }}</span></h1>
+  <a class="btn" href="{{ url_for('web.index') }}">{{ icon('plus') }}<span class="hide-narrow" data-i18n="new_chat">{{ ui.new_chat }}</span></a>
+</div>
+<p class="notice" role="note">{{ icon('info') }}<span id="disclaimer-text"></span></p></header>
+<main id="main" class="wrap" tabindex="-1">
+  <ul class="hist" id="hist" aria-live="polite"></ul>
+  <p class="empty" id="hist-empty" hidden>
+    <span data-i18n="history_empty">{{ ui.history_empty }}</span>
+    <a class="btn btn--primary" href="{{ url_for('web.index') }}" data-i18n="new_chat">{{ ui.new_chat }}</a>
+  </p>
+  <div class="wrap__row"><button type="button" class="btn btn--danger" id="delete-all" hidden>{{ icon('trash') }}<span data-i18n="delete_all">{{ ui.delete_all }}</span></button></div>
+</main>
+<dialog id="ask-dlg" class="dlg" aria-labelledby="ask-h"><form method="dialog" class="dlg__body"><h2 id="ask-h"></h2>
+  <div class="dlg__row"><button type="button" class="btn" id="ask-no" data-i18n="cancel">{{ ui.cancel }}</button>
+  <button type="submit" class="btn btn--danger" id="ask-yes" data-i18n="delete">{{ ui.delete }}</button></div></form></dialog>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<script type="module" src="{{ url_for('static', filename='js/history.js') }}"></script>
+{% endblock %}

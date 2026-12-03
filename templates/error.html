@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block body %}
+<main id="main" class="wrap" tabindex="-1"><h1>{{ message }}</h1><p><a class="btn btn--primary" href="{{ url_for('web.index') }}">{{ ui.new_chat }}</a></p></main>
+{% endblock %}

@@ -1,0 +1,463 @@
+{
+ "_doc": "Synthetic scenarios (no real patient data). answers: question id -> reply text in the scenario language; unlisted yes/no and conditions questions get 'no', other types 'skip'. expected = level a clinician would reasonably expect for a preliminary triage.",
+ "scenarios": [
+  {
+   "id": "en-low-cold",
+   "lang": "en",
+   "expected": "Low",
+   "emergency": false,
+   "text": "I have a common cold and sore throat for 2 days, mild, I am 28 years old",
+   "answers": {},
+   "present": [
+    "cold",
+    "sore throat"
+   ]
+  },
+  {
+   "id": "en-low-headache",
+   "lang": "en",
+   "expected": "Low",
+   "emergency": false,
+   "text": "mild headache since yesterday, I am 35 years old",
+   "answers": {},
+   "present": [
+    "headache"
+   ]
+  },
+  {
+   "id": "en-med-flu",
+   "lang": "en",
+   "expected": "Medium",
+   "emergency": false,
+   "text": "fever, body ache and cough for 4 days, moderate, I am 40 years old",
+   "answers": {},
+   "present": [
+    "fever",
+    "body ache",
+    "cough"
+   ]
+  },
+  {
+   "id": "en-med-gastro",
+   "lang": "en",
+   "expected": "Medium",
+   "emergency": false,
+   "text": "vomiting and diarrhea for 2 days, moderate, I am 30 years old",
+   "answers": {
+    "gi.keeps_fluids": "no"
+   },
+   "present": [
+    "vomiting",
+    "diarrhea"
+   ]
+  },
+  {
+   "id": "en-high-chest",
+   "lang": "en",
+   "expected": "High",
+   "emergency": true,
+   "text": "chest pain and sweating, I am 55 years old",
+   "answers": {},
+   "present": [
+    "chest pain"
+   ]
+  },
+  {
+   "id": "en-high-breath",
+   "lang": "en",
+   "expected": "High",
+   "emergency": true,
+   "text": "I am having difficulty breathing, I am 60 years old",
+   "answers": {},
+   "present": [
+    "difficulty breathing"
+   ]
+  },
+  {
+   "id": "ta-low-cold",
+   "lang": "ta",
+   "expected": "Low",
+   "emergency": false,
+   "text": "எனக்கு சளி மற்றும் தொண்டை வலி இரண்டு நாளாக இருக்கு, லேசான, எனக்கு 28 வயது",
+   "answers": {},
+   "present": [
+    "cold",
+    "sore throat"
+   ]
+  },
+  {
+   "id": "ta-low-headache",
+   "lang": "ta",
+   "expected": "Low",
+   "emergency": false,
+   "text": "லேசான தலைவலி ஒரு நாளாக இருக்கு, எனக்கு 35 வயது",
+   "answers": {},
+   "present": [
+    "headache"
+   ]
+  },
+  {
+   "id": "ta-med-flu",
+   "lang": "ta",
+   "expected": "Medium",
+   "emergency": false,
+   "text": "காய்ச்சல் மற்றும் உடல் வலி மற்றும் இருமல் நான்கு நாளாக இருக்கு, மிதமான, எனக்கு 40 வயது",
+   "answers": {},
+   "present": [
+    "fever",
+    "body ache",
+    "cough"
+   ]
+  },
+  {
+   "id": "ta-med-gastro",
+   "lang": "ta",
+   "expected": "Medium",
+   "emergency": false,
+   "text": "வாந்தி மற்றும் வயிற்றுப்போக்கு இரண்டு நாளாக இருக்கு, மிதமான, எனக்கு 30 வயது",
+   "answers": {
+    "gi.keeps_fluids": "இல்லை"
+   },
+   "present": [
+    "vomiting",
+    "diarrhea"
+   ]
+  },
+  {
+   "id": "ta-high-chest",
+   "lang": "ta",
+   "expected": "High",
+   "emergency": true,
+   "text": "நெஞ்சு வலி இருக்கு, எனக்கு 55 வயது",
+   "answers": {},
+   "present": [
+    "chest pain"
+   ]
+  },
+  {
+   "id": "ta-high-breath",
+   "lang": "ta",
+   "expected": "High",
+   "emergency": true,
+   "text": "மூச்சுத்திணறல் இருக்கு, எனக்கு 60 வயது",
+   "answers": {},
+   "present": [
+    "difficulty breathing"
+   ]
+  },
+  {
+   "id": "te-low-cold",
+   "lang": "te",
+   "expected": "Low",
+   "emergency": false,
+   "text": "నాకు జలుబు మరియు గొంతు నొప్పి రెండు రోజులుగా ఉంది, తేలికపాటి, నాకు 28 వయసు",
+   "answers": {},
+   "present": [
+    "cold",
+    "sore throat"
+   ]
+  },
+  {
+   "id": "te-low-headache",
+   "lang": "te",
+   "expected": "Low",
+   "emergency": false,
+   "text": "తేలికపాటి తలనొప్పి ఒక రోజుగా ఉంది, నాకు 35 వయసు",
+   "answers": {},
+   "present": [
+    "headache"
+   ]
+  },
+  {
+   "id": "te-med-flu",
+   "lang": "te",
+   "expected": "Medium",
+   "emergency": false,
+   "text": "జ్వరం మరియు ఒళ్ళు నొప్పులు మరియు దగ్గు నాలుగు రోజులుగా ఉంది, మధ్యస్థం, నాకు 40 వయసు",
+   "answers": {},
+   "present": [
+    "fever",
+    "body ache",
+    "cough"
+   ]
+  },
+  {
+   "id": "te-med-gastro",
+   "lang": "te",
+   "expected": "Medium",
+   "emergency": false,
+   "text": "వాంతులు మరియు విరేచనాలు రెండు రోజులుగా ఉన్నాయి, మధ్యస్థం, నాకు 30 వయసు",
+   "answers": {
+    "gi.keeps_fluids": "కాదు"
+   },
+   "present": [
+    "vomiting",
+    "diarrhea"
+   ]
+  },
+  {
+   "id": "te-high-chest",
+   "lang": "te",
+   "expected": "High",
+   "emergency": true,
+   "text": "ఛాతీ నొప్పి ఉంది, నాకు 55 వయసు",
+   "answers": {},
+   "present": [
+    "chest pain"
+   ]
+  },
+  {
+   "id": "te-high-breath",
+   "lang": "te",
+   "expected": "High",
+   "emergency": true,
+   "text": "ఊపిరి ఆడకపోవడం ఉంది, నాకు 60 వయసు",
+   "answers": {},
+   "present": [
+    "difficulty breathing"
+   ]
+  },
+  {
+   "id": "hi-low-cold",
+   "lang": "hi",
+   "expected": "Low",
+   "emergency": false,
+   "text": "मुझे ज़ुकाम और गले में दर्द दो दिन से है, हल्का, मेरी उम्र 28 साल है",
+   "answers": {},
+   "present": [
+    "cold",
+    "sore throat"
+   ]
+  },
+  {
+   "id": "hi-low-headache",
+   "lang": "hi",
+   "expected": "Low",
+   "emergency": false,
+   "text": "हल्का सिरदर्द एक दिन से है, मैं 35 साल का हूँ",
+   "answers": {},
+   "present": [
+    "headache"
+   ]
+  },
+  {
+   "id": "hi-med-flu",
+   "lang": "hi",
+   "expected": "Medium",
+   "emergency": false,
+   "text": "बुखार और बदन दर्द और खांसी चार दिन से है, मध्यम, मैं 40 साल का हूँ",
+   "answers": {},
+   "present": [
+    "fever",
+    "body ache",
+    "cough"
+   ]
+  },
+  {
+   "id": "hi-med-gastro",
+   "lang": "hi",
+   "expected": "Medium",
+   "emergency": false,
+   "text": "उल्टी और दस्त दो दिन से हैं, मध्यम, मैं 30 साल का हूँ",
+   "answers": {
+    "gi.keeps_fluids": "नहीं"
+   },
+   "present": [
+    "vomiting",
+    "diarrhea"
+   ]
+  },
+  {
+   "id": "hi-high-chest",
+   "lang": "hi",
+   "expected": "High",
+   "emergency": true,
+   "text": "सीने में दर्द है, मैं 55 साल का हूँ",
+   "answers": {},
+   "present": [
+    "chest pain"
+   ]
+  },
+  {
+   "id": "hi-high-breath",
+   "lang": "hi",
+   "expected": "High",
+   "emergency": true,
+   "text": "सांस लेने में तकलीफ़ है, मैं 60 साल का हूँ",
+   "answers": {},
+   "present": [
+    "difficulty breathing"
+   ]
+  },
+  {
+   "id": "kn-low-cold",
+   "lang": "kn",
+   "expected": "Low",
+   "emergency": false,
+   "text": "ನನಗೆ ಶೀತ ಮತ್ತು ಗಂಟಲು ನೋವು ಎರಡು ದಿನಗಳಿಂದ ಇದೆ, ಸೌಮ್ಯ, ನನಗೆ 28 ವಯಸ್ಸು",
+   "answers": {},
+   "present": [
+    "cold",
+    "sore throat"
+   ]
+  },
+  {
+   "id": "kn-low-headache",
+   "lang": "kn",
+   "expected": "Low",
+   "emergency": false,
+   "text": "ಸೌಮ್ಯ ತಲೆನೋವು ಒಂದು ದಿನದಿಂದ ಇದೆ, ನನಗೆ 35 ವಯಸ್ಸು",
+   "answers": {},
+   "present": [
+    "headache"
+   ]
+  },
+  {
+   "id": "kn-med-flu",
+   "lang": "kn",
+   "expected": "Medium",
+   "emergency": false,
+   "text": "ಜ್ವರ ಮತ್ತು ಮೈ ಕೈ ನೋವು ಮತ್ತು ಕೆಮ್ಮು ನಾಲ್ಕು ದಿನಗಳಿಂದ ಇದೆ, ಮಧ್ಯಮ, ನನಗೆ 40 ವಯಸ್ಸು",
+   "answers": {},
+   "present": [
+    "fever",
+    "body ache",
+    "cough"
+   ]
+  },
+  {
+   "id": "kn-med-gastro",
+   "lang": "kn",
+   "expected": "Medium",
+   "emergency": false,
+   "text": "ವಾಂತಿ ಮತ್ತು ಭೇದಿ ಎರಡು ದಿನಗಳಿಂದ ಇದೆ, ಮಧ್ಯಮ, ನನಗೆ 30 ವಯಸ್ಸು",
+   "answers": {
+    "gi.keeps_fluids": "ಇಲ್ಲ"
+   },
+   "present": [
+    "vomiting",
+    "diarrhea"
+   ]
+  },
+  {
+   "id": "kn-high-chest",
+   "lang": "kn",
+   "expected": "High",
+   "emergency": true,
+   "text": "ಎದೆ ನೋವು ಇದೆ, ನನಗೆ 55 ವಯಸ್ಸು",
+   "answers": {},
+   "present": [
+    "chest pain"
+   ]
+  },
+  {
+   "id": "kn-high-breath",
+   "lang": "kn",
+   "expected": "High",
+   "emergency": true,
+   "text": "ಉಸಿರಾಟದ ತೊಂದರೆ ಇದೆ, ನನಗೆ 60 ವಯಸ್ಸು",
+   "answers": {},
+   "present": [
+    "difficulty breathing"
+   ]
+  },
+  {
+   "id": "ml-low-cold",
+   "lang": "ml",
+   "expected": "Low",
+   "emergency": false,
+   "text": "എനിക്ക് ജലദോഷവും തൊണ്ടവേദനയും രണ്ട് ദിവസമായി ഉണ്ട്, നേരിയ, എനിക്ക് 28 വയസ്സ്",
+   "answers": {},
+   "present": [
+    "cold",
+    "sore throat"
+   ]
+  },
+  {
+   "id": "ml-low-headache",
+   "lang": "ml",
+   "expected": "Low",
+   "emergency": false,
+   "text": "നേരിയ തലവേദന ഒരു ദിവസമായി ഉണ്ട്, എനിക്ക് 35 വയസ്സ്",
+   "answers": {},
+   "present": [
+    "headache"
+   ]
+  },
+  {
+   "id": "ml-med-flu",
+   "lang": "ml",
+   "expected": "Medium",
+   "emergency": false,
+   "text": "പനിയും ശരീരവേദനയും ചുമയും നാല് ദിവസമായി ഉണ്ട്, മിതമായ, എനിക്ക് 40 വയസ്സ്",
+   "answers": {},
+   "present": [
+    "fever",
+    "body ache",
+    "cough"
+   ]
+  },
+  {
+   "id": "ml-med-gastro",
+   "lang": "ml",
+   "expected": "Medium",
+   "emergency": false,
+   "text": "ഛർദ്ദിയും വയറിളക്കവും രണ്ട് ദിവസമായി ഉണ്ട്, മിതമായ, എനിക്ക് 30 വയസ്സ്",
+   "answers": {
+    "gi.keeps_fluids": "ഇല്ല"
+   },
+   "present": [
+    "vomiting",
+    "diarrhea"
+   ]
+  },
+  {
+   "id": "ml-high-chest",
+   "lang": "ml",
+   "expected": "High",
+   "emergency": true,
+   "text": "നെഞ്ചുവേദന ഉണ്ട്, എനിക്ക് 55 വയസ്സ്",
+   "answers": {},
+   "present": [
+    "chest pain"
+   ]
+  },
+  {
+   "id": "ml-high-breath",
+   "lang": "ml",
+   "expected": "High",
+   "emergency": true,
+   "text": "ശ്വാസതടസ്സം ഉണ്ട്, എനിക്ക് 60 വയസ്സ്",
+   "answers": {},
+   "present": [
+    "difficulty breathing"
+   ]
+  },
+  {
+   "id": "hi-rom-flu",
+   "lang": "hi",
+   "expected": "Medium",
+   "emergency": false,
+   "text": "mujhe bukhar aur sar dard hai 4 din se, main 40 saal ka hoon",
+   "answers": {},
+   "present": [
+    "fever",
+    "headache"
+   ],
+   "romanized": true
+  },
+  {
+   "id": "ta-rom-flu",
+   "lang": "ta",
+   "expected": "Medium",
+   "emergency": false,
+   "text": "enakku kaaichal irukku thalaivali irukku 4 naalaaga, enakku 40 vayasu",
+   "answers": {},
+   "present": [
+    "fever",
+    "headache"
+   ],
+   "romanized": true
+  }
+ ]
+}
