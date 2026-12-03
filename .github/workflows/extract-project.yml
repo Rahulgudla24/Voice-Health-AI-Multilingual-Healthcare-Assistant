@@ -1,0 +1,33 @@
+name: Extract NivaranAI project
+on:
+  push:
+    paths:
+      - '.github/workflows/extract-project.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract project
+        run: |
+          python - <<'PY'
+          import zipfile, pathlib
+          with zipfile.ZipFile('NivaranAI_Supabase_Vercel_Migration.zip') as z:
+              for f in z.infolist():
+                  p = pathlib.PurePosixPath(f.filename)
+                  if f.is_dir() or p.is_absolute() or '..' in p.parts or p.parts[0] != 'nivaran_ai':
+                      continue
+                  p = pathlib.Path(*p.parts[1:])
+                  if any(x in {'.git','.github','__pycache__','instance','.venv','venv','node_modules'} for x in p.parts) or p.suffix in {'.pyc','.db','.sqlite3','.pem','.key','.log'} or (p.name.startswith('.env') and p.name != '.env.example'):
+                      continue
+                  p.parent.mkdir(parents=True, exist_ok=True)
+                  p.write_bytes(z.read(f))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git diff --cached --quiet || git commit -m "Extract NivaranAI source files"
+          git push origin main
